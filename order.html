@@ -2,296 +2,370 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#e65100">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DelightPK">
-<link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icon-192.png">
-<title>Place Order – Delight.pk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2c2c2c">
+<title>Place Order – Delightpk</title>
+<script src="themeEngine.js"></script>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Delightpk">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="pwa.js" defer></script>
+
 <style>
+/* ── THEME-AWARE VARIABLES ── */
 :root {
-  --orange: #e65100;
-  --orange2: #ff8f00;
-  --orange-bg: #fff8f0;
-  --orange-border: #ffcc80;
-  --radius: 14px;
-  --shadow: 0 4px 20px rgba(230,81,0,0.10);
+  --t-accent:       var(--primary,       #2c2c2c);
+  --t-accent-dark:  var(--primary-dark,  #282828);
+  --t-accent-light: var(--primary-light, #f1f1f1);
+  --t-accent-glow:  var(--primary-glow,  rgba(17,17,17,0.12));
+  --t-bg:           var(--bg,            #f5f5f5);
+  --t-card:         var(--card-bg,       #ffffff);
+  --t-text:         var(--text-dark,     #1a1a1a);
+  --t-text-mid:     var(--text-mid,      #666666);
+  --t-text-light:   var(--text-light,    #999999);
+  --t-border:       var(--border,        #e0e0e0);
+  --radius: 16px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.18);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
 body {
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  background: linear-gradient(160deg, #fff3e0 0%, #fafafa 100%);
-  min-height: 100vh;
-  color: #1a1a1a;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--t-bg) !important;
+  min-height: 100vh; color: var(--t-text) !important; padding-bottom: 20px;
 }
 
 /* HEADER */
 .hdr {
-  background: linear-gradient(135deg, var(--orange), var(--orange2));
-  padding: 16px 20px 13px;
-  text-align: center;
+  background: var(--primary, #2c2c2c);
+  padding: 16px 18px 14px; text-align: center;
   position: sticky; top: 0; z-index: 100;
-  box-shadow: 0 2px 14px rgba(230,81,0,0.30);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
 }
-.hdr h1 { color: #fff; font-size: 19px; font-weight: 700; }
-.hdr p  { color: rgba(255,255,255,0.82); font-size: 12px; margin-top: 2px; }
+.hdr h1 { color: #fff; font-size: 20px; font-weight: 800; letter-spacing: 0.3px; }
+.hdr p  { color: rgba(255,255,255,0.85); font-size: 12px; margin-top: 3px; font-weight: 500; }
 
-.wrap { max-width: 480px; margin: auto; padding: 16px 14px 30px; }
+.wrap { max-width: 500px; margin: auto; padding: 14px 12px 30px; }
 
 /* PRODUCT CARD */
 .prod-card {
-  background: #fff; border-radius: var(--radius);
-  box-shadow: var(--shadow); border: 1.5px solid var(--orange-border);
-  overflow: hidden; margin-bottom: 16px;
+  background: var(--t-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--t-border);
+  overflow: hidden; margin-bottom: 14px;
 }
 .prod-card-head {
-  background: linear-gradient(90deg, var(--orange), var(--orange2));
-  padding: 9px 14px;
+  background: var(--primary, #2c2c2c);
+  padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
 }
-.prod-card-head span { color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: 0.3px; }
-.prod-card-body { padding: 13px 14px; display: flex; gap: 12px; align-items: flex-start; }
+.prod-card-head span { color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.3px; }
+.prod-card-body { padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
 .prod-card-body img {
-  width: 86px; height: 86px; border-radius: 10px;
-  object-fit: cover; border: 2px solid var(--orange-border); flex-shrink: 0;
+  width: 86px; height: 86px; border-radius: 12px;
+  object-fit: cover; border: 2px solid var(--t-border); flex-shrink: 0;
 }
 .prod-info { flex: 1; }
-.prod-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; line-height: 1.3; }
-.prod-meta  { font-size: 12.5px; color: #777; margin-bottom: 2px; }
-.prod-price { font-size: 15px; font-weight: 800; color: var(--orange); margin-top: 5px; }
+.prod-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; line-height: 1.3; color: var(--t-text); }
+.prod-meta  { font-size: 12px; color: var(--t-text-mid); margin-bottom: 2px; }
+.prod-price { font-size: 16px; font-weight: 800; color: var(--t-accent); margin-top: 5px; }
+
+/* Price Chips */
 .price-chips {
   display: flex; flex-wrap: wrap; gap: 7px;
-  padding: 10px 14px; background: var(--orange-bg);
-  border-top: 1px solid var(--orange-border);
+  padding: 12px 16px; background: var(--t-accent-light);
+  border-top: 1px solid var(--t-border);
 }
 .chip {
-  font-size: 12px; color: #666; background: #fff;
-  border: 1px solid var(--orange-border); border-radius: 20px; padding: 4px 10px;
+  font-size: 12px; color: var(--t-text-mid); background: var(--t-card);
+  border: 1px solid var(--t-border); border-radius: 20px; padding: 5px 12px;
 }
-.chip b { color: var(--orange); }
+.chip b { color: var(--t-accent); }
 .chip-total {
-  font-size: 12.5px; background: var(--orange); color: #fff;
-  border-radius: 20px; padding: 4px 12px; font-weight: 700;
+  font-size: 12.5px; background: var(--t-accent); color: #fff;
+  border-radius: 20px; padding: 5px 14px; font-weight: 700;
 }
 
-/* SECTION */
+/* SECTIONS */
 .sec {
-  background: #fff; border-radius: var(--radius);
-  box-shadow: var(--shadow); border: 1.5px solid #eee;
+  background: var(--t-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1.5px solid var(--t-border);
   margin-bottom: 14px; overflow: hidden;
 }
 .sec-title {
-  font-size: 13px; font-weight: 700; color: var(--orange);
-  padding: 12px 14px 0;
-  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 700; color: var(--t-accent);
+  padding: 14px 16px 0; display: flex; align-items: center; gap: 8px;
 }
 .sec-title::after {
-  content: ''; flex: 1; height: 1.5px; background: var(--orange-border);
+  content: ''; flex: 1; height: 1.5px; background: var(--t-border);
   margin-left: 6px; border-radius: 2px;
 }
-.sec-body { padding: 12px 14px 15px; }
+.sec-body { padding: 14px 16px 16px; }
 
-/* PAYMENT TYPE TOGGLE */
+/* PAYMENT TYPE */
 .pay-type-row { display: flex; gap: 10px; margin-bottom: 0; }
 .pay-type-btn {
-  flex: 1; padding: 13px 8px;
-  border: 2px solid #ddd; border-radius: 12px;
-  background: #fafafa; cursor: pointer; text-align: center;
-  font-family: inherit; transition: all 0.2s;
+  flex: 1; padding: 14px 10px; border: 2px solid var(--t-border); border-radius: 14px;
+  background: var(--t-bg); cursor: pointer; text-align: center; font-family: inherit;
+  transition: all 0.25s;
 }
-.pay-type-btn .pt-icon { font-size: 26px; margin-bottom: 4px; }
-.pay-type-btn .pt-lbl  { font-size: 12px; font-weight: 700; color: #999; }
-.pay-type-btn .pt-sub  { font-size: 11px; color: #bbb; margin-top: 2px; }
+.pay-type-btn .pt-icon { font-size: 28px; margin-bottom: 5px; transition: transform 0.3s; }
+.pay-type-btn .pt-lbl  { font-size: 13px; font-weight: 700; color: var(--t-text-light); }
+.pay-type-btn .pt-sub  { font-size: 11px; color: var(--t-text-light); margin-top: 3px; }
+.pay-type-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.10); }
+.pay-type-btn:hover .pt-icon { transform: scale(1.15); }
 .pay-type-btn.sel-cod {
-  border-color: #2196f3; background: #e3f2fd;
+  border-color: #2196f3;
+  background: rgba(33,150,243,0.12);
+  box-shadow: 0 4px 16px rgba(33,150,243,0.15);
 }
 .pay-type-btn.sel-cod .pt-lbl { color: #1565c0; }
 .pay-type-btn.sel-adv {
-  border-color: var(--orange); background: var(--orange-bg);
+  border-color: var(--t-accent);
+  background: var(--t-accent-light);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
 }
-.pay-type-btn.sel-adv .pt-lbl { color: var(--orange); }
+.pay-type-btn.sel-adv .pt-lbl { color: var(--t-accent); }
 
-/* DELIVERY CHARGE BANNER */
+/* DELIVERY BANNER */
 .del-banner {
-  display: none; margin-top: 12px;
-  border-radius: 10px; padding: 11px 14px;
-  font-size: 13px; font-weight: 600;
-  align-items: center; gap: 8px;
+  display: none; margin-top: 14px; border-radius: 12px; padding: 12px 16px;
+  font-size: 13px; font-weight: 600; align-items: center; gap: 10px;
+  animation: slideDown 0.3s ease;
 }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 .del-banner.show { display: flex; }
-.del-banner.cod-b { background: #e3f2fd; border: 1.5px solid #90caf9; color: #1565c0; }
-.del-banner.adv-b { background: var(--orange-bg); border: 1.5px solid var(--orange-border); color: var(--orange); }
-.del-banner .del-price { font-size: 16px; font-weight: 800; margin-left: auto; }
+.del-banner.cod-b {
+  background: rgba(33,150,243,0.12);
+  border: 1.5px solid rgba(33,150,243,0.3);
+  color: #1565c0;
+}
+.del-banner.adv-b {
+  background: var(--t-accent-light);
+  border: 1.5px solid var(--t-border);
+  color: var(--t-accent);
+}
+.del-banner .del-price { font-size: 17px; font-weight: 800; margin-left: auto; }
 
-/* PAYMENT METHOD (easypaisa / jazzcash) */
+/* PAYMENT METHOD */
 .pm-row { display: flex; gap: 10px; margin-top: 14px; }
 .pm-btn {
-  flex: 1; padding: 12px 8px;
-  border: 2px solid #ddd; border-radius: 12px;
-  background: #fafafa; cursor: pointer; text-align: center;
-  font-family: inherit; transition: all 0.2s;
+  flex: 1; padding: 14px 10px; border: 2px solid var(--t-border); border-radius: 14px;
+  background: var(--t-bg); cursor: pointer; text-align: center; font-family: inherit;
+  transition: all 0.25s;
 }
-.pm-btn .pm-ic { font-size: 26px; margin-bottom: 3px; }
-.pm-btn .pm-nm { font-size: 12px; font-weight: 700; color: #999; }
-.pm-btn.sel-ep { border-color: #00a651; background: #f0fff7; }
+.pm-btn .pm-ic { font-size: 28px; margin-bottom: 4px; transition: transform 0.3s; }
+.pm-btn .pm-nm { font-size: 12px; font-weight: 700; color: var(--t-text-light); }
+.pm-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.10); }
+.pm-btn:hover .pm-ic { transform: scale(1.15); }
+.pm-btn.sel-ep { border-color: #00a651; background: rgba(0,166,81,0.10); box-shadow: 0 4px 16px rgba(0,166,81,0.12); }
 .pm-btn.sel-ep .pm-nm { color: #00a651; }
-.pm-btn.sel-jz { border-color: #d71920; background: #fff5f5; }
+.pm-btn.sel-jz { border-color: #d71920; background: rgba(215,25,32,0.08); box-shadow: 0 4px 16px rgba(215,25,32,0.12); }
 .pm-btn.sel-jz .pm-nm { color: #d71920; }
 
 /* ACCOUNT BOX */
 .acct-box {
-  display: none; margin-top: 12px;
-  background: var(--orange-bg); border: 1.5px solid var(--orange-border);
-  border-radius: 12px; padding: 13px 14px;
+  display: none; margin-top: 14px;
+  background: var(--t-accent-light);
+  border: 1.5px solid var(--t-border); border-radius: 14px; padding: 16px;
+  animation: fadeIn 0.4s ease;
 }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .acct-box.show { display: block; }
-.acct-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-.acct-lbl { font-size: 11px; color: #999; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
-.acct-num { font-size: 19px; font-weight: 800; color: var(--orange); letter-spacing: 0.5px; }
-.acct-name { font-size: 13px; color: #444; margin-bottom: 10px; }
+.acct-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.acct-lbl { font-size: 10px; color: var(--t-text-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.acct-num { font-size: 20px; font-weight: 800; color: var(--t-accent); letter-spacing: 0.5px; }
+.acct-name { font-size: 13px; color: var(--t-text-mid); margin-bottom: 12px; font-weight: 500; }
 .copy-btn {
-  background: var(--orange); color: #fff; border: none;
-  border-radius: 8px; padding: 6px 12px; font-size: 12px;
-  font-weight: 700; cursor: pointer; transition: background 0.2s; flex-shrink: 0;
+  background: var(--t-accent); color: #fff; border: none; border-radius: 10px; padding: 7px 14px;
+  font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; flex-shrink: 0;
 }
-.copy-btn:hover { background: #bf360c; }
+.copy-btn:hover { transform: translateY(-1px); background: var(--t-accent-dark); }
+.copy-btn:active { transform: scale(0.95); }
 .send-amt {
-  display: inline-block; background: var(--orange); color: #fff;
-  border-radius: 8px; padding: 6px 14px; font-size: 13px;
-  font-weight: 700; margin-bottom: 11px;
+  display: inline-block; background: var(--t-accent);
+  color: #fff; border-radius: 10px; padding: 8px 16px; font-size: 14px;
+  font-weight: 700; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
 .qr-img {
   width: 100%; max-width: 320px; display: block;
-  margin: 0 auto 8px; border-radius: 8px;
-  border: 2px solid var(--orange-border);
+  margin: 0 auto 10px; border-radius: 10px;
+  border: 2px solid var(--t-border); box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
 
 /* SCREENSHOT UPLOAD */
 .ss-label {
   display: flex; flex-direction: column; align-items: center;
-  border: 2px dashed var(--orange-border); border-radius: 12px;
-  padding: 18px 12px; cursor: pointer; background: var(--orange-bg);
-  transition: border-color 0.2s; margin-top: 12px;
+  border: 2px dashed var(--t-border); border-radius: 14px;
+  padding: 24px 16px; cursor: pointer;
+  background: var(--t-accent-light);
+  transition: all 0.3s; margin-top: 14px;
 }
-.ss-label:hover { border-color: var(--orange); }
-.ss-icon { font-size: 30px; margin-bottom: 5px; }
-.ss-txt  { font-size: 13px; color: #888; }
-.ss-sub  { font-size: 11.5px; color: #bbb; margin-top: 2px; }
+.ss-label:hover { border-color: var(--t-accent); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.10); }
+.ss-icon { font-size: 36px; margin-bottom: 8px; transition: transform 0.3s; }
+.ss-label:hover .ss-icon { transform: scale(1.1); }
+.ss-txt  { font-size: 14px; color: var(--t-text-mid); font-weight: 600; }
+.ss-sub  { font-size: 12px; color: var(--t-text-light); margin-top: 3px; }
 #ssInput { display: none; }
 #ssPreview {
-  width: 100%; max-height: 200px; object-fit: contain;
-  border-radius: 10px; margin-top: 10px; display: none;
-  border: 2px solid var(--orange-border);
+  width: 100%; max-height: 220px; object-fit: contain;
+  border-radius: 12px; margin-top: 12px; display: none;
+  border: 2px solid var(--t-border); box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
 
 /* FORM FIELDS */
-.field { margin-bottom: 12px; }
+.field { margin-bottom: 14px; }
 .field label {
-  display: block; font-size: 11.5px; font-weight: 700;
-  color: #888; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px;
+  display: block; font-size: 11px; font-weight: 700;
+  color: var(--t-text-light); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.6px;
 }
 .field input, .field textarea {
-  width: 100%; padding: 11px 13px;
-  border: 1.5px solid #ddd; border-radius: 10px;
+  width: 100%; padding: 12px 14px;
+  border: 1.5px solid var(--t-border); border-radius: 12px;
   font-size: 15px; font-family: inherit;
-  background: #fafafa; color: #1a1a1a;
-  transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+  background: var(--t-bg); color: var(--t-text);
+  transition: all 0.25s; outline: none;
 }
+.field input::placeholder, .field textarea::placeholder { color: var(--t-text-light); }
 .field input:focus, .field textarea:focus {
-  border-color: var(--orange);
-  box-shadow: 0 0 0 3px rgba(230,81,0,0.10);
-  background: #fff;
+  border-color: var(--t-accent);
+  box-shadow: 0 0 0 4px var(--t-accent-glow);
+  background: var(--t-card);
 }
 .field textarea { resize: none; }
 
-/* PROVINCE TOGGLE */
+/* PROVINCE DROPDOWN */
 .prov-btn {
-  width: 100%; padding: 11px 13px;
-  border: 1.5px solid #ddd; border-radius: 10px;
-  font-size: 15px; background: #fafafa; color: #1a1a1a;
+  width: 100%; padding: 12px 14px;
+  border: 1.5px solid var(--t-border); border-radius: 12px;
+  font-size: 15px; background: var(--t-bg); color: var(--t-text);
   text-align: left; cursor: pointer;
   display: flex; justify-content: space-between; align-items: center;
-  font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s;
+  font-family: inherit; transition: all 0.25s;
 }
 .prov-btn.open {
-  border-color: var(--orange);
-  box-shadow: 0 0 0 3px rgba(230,81,0,0.10);
-  border-radius: 10px 10px 0 0; background: #fff;
+  border-color: var(--t-accent);
+  box-shadow: 0 0 0 4px var(--t-accent-glow);
+  border-radius: 12px 12px 0 0; background: var(--t-card);
 }
-.prov-arrow { font-size: 10px; transition: transform 0.2s; }
-.prov-btn.open .prov-arrow { transform: rotate(180deg); }
+.prov-arrow { font-size: 10px; transition: transform 0.3s; color: var(--t-text-light); }
+.prov-btn.open .prov-arrow { transform: rotate(180deg); color: var(--t-accent); }
 .prov-dd {
-  display: none; border: 1.5px solid var(--orange);
-  border-top: none; border-radius: 0 0 10px 10px;
-  background: #fff; overflow: hidden;
-  box-shadow: 0 8px 20px rgba(230,81,0,0.12);
+  display: none; border: 1.5px solid var(--t-accent);
+  border-top: none; border-radius: 0 0 12px 12px;
+  background: var(--t-card); overflow: hidden;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+  max-height: 240px; overflow-y: auto;
 }
-.prov-dd.show { display: block; }
+.prov-dd.show { display: block; animation: slideDown 0.25s ease; }
 .prov-opt {
-  padding: 12px 14px; cursor: pointer; font-size: 14px;
-  display: flex; align-items: center; gap: 9px;
-  transition: background 0.15s;
+  padding: 13px 16px; cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; gap: 10px;
+  color: var(--t-text); transition: all 0.15s;
 }
-.prov-opt:not(:last-child) { border-bottom: 1px solid #f5f5f5; }
-.prov-opt:hover { background: var(--orange-bg); }
-.prov-opt.active { background: var(--orange-bg); color: var(--orange); font-weight: 600; }
+.prov-opt:not(:last-child) { border-bottom: 1px solid var(--t-border); }
+.prov-opt:hover { background: var(--t-accent-light); padding-left: 20px; }
+.prov-opt.active { background: var(--t-accent-light); color: var(--t-accent); font-weight: 700; }
 
-/* TOTAL SUMMARY */
+/* ORDER TOTAL */
 .order-total {
-  background: linear-gradient(135deg, var(--orange), var(--orange2));
-  border-radius: 12px; padding: 13px 16px; margin-bottom: 14px;
-  display: none;
+  background: var(--primary, #2c2c2c);
+  border-radius: 14px; padding: 16px 18px; margin-bottom: 14px;
+  display: none; box-shadow: var(--shadow-lg);
 }
 .order-total.show { display: flex; align-items: center; justify-content: space-between; }
-.ot-label { color: rgba(255,255,255,0.85); font-size: 13px; }
+.ot-label { color: rgba(255,255,255,0.9); font-size: 13px; font-weight: 500; }
 .ot-amount { color: #fff; font-size: 15px; font-weight: 800; }
 
 /* SUBMIT */
 .submit-btn {
-  width: 100%; padding: 15px;
-  background: linear-gradient(135deg, var(--orange), var(--orange2));
-  color: #fff; border: none; border-radius: 14px;
+  width: 100%; padding: 16px;
+  background: var(--primary, #2c2c2c);
+  color: #fff; border: none; border-radius: 16px;
   font-size: 17px; font-weight: 800; cursor: pointer;
-  box-shadow: 0 4px 18px rgba(230,81,0,0.35);
-  transition: transform 0.15s, box-shadow 0.15s; letter-spacing: 0.3px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+  transition: all 0.25s; letter-spacing: 0.4px; position: relative; overflow: hidden;
 }
-.submit-btn:hover  { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(230,81,0,0.4); }
-.submit-btn:active { transform: scale(0.98); }
+.submit-btn::after {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+.submit-btn:hover::after { left: 100%; }
+.submit-btn:active { transform: scale(0.97); }
 .submit-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
 
 /* LOADING */
 .overlay {
   display: none; position: fixed; inset: 0;
-  background: rgba(0,0,0,0.45); z-index: 999;
-  align-items: center; justify-content: center; flex-direction: column; gap: 14px;
+  background: rgba(0,0,0,0.55); z-index: 999;
+  align-items: center; justify-content: center; flex-direction: column; gap: 16px;
+  backdrop-filter: blur(4px);
 }
 .overlay.show { display: flex; }
 .spinner {
-  width: 46px; height: 46px;
+  width: 50px; height: 50px;
   border: 4px solid rgba(255,255,255,0.3);
   border-top-color: #fff; border-radius: 50%;
-  animation: spin 0.75s linear infinite;
+  animation: spin 0.8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-.overlay p { color: #fff; font-size: 15px; font-weight: 600; }
+.overlay p { color: #fff; font-size: 16px; font-weight: 600; }
 
 /* TOAST */
 .toast {
-  position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
-  background: #222; color: #fff; padding: 11px 22px;
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: rgba(0,0,0,0.88); color: #fff; padding: 12px 24px;
   border-radius: 30px; font-size: 14px; font-weight: 500;
-  opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 1000;
-  white-space: nowrap; max-width: 90vw; text-align: center;
+  opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 1000;
+  max-width: 90vw; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
 }
-.toast.show { opacity: 1; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-.no-product { text-align: center; padding: 60px 20px; color: #aaa; }
-.no-product .ni { font-size: 52px; margin-bottom: 14px; }
+/* NO PRODUCT */
+.no-product { text-align: center; padding: 60px 20px; color: var(--t-text-light); }
+.no-product .ni { font-size: 56px; margin-bottom: 14px; }
+.no-product p { font-size: 16px; font-weight: 600; }
+
+@media (max-width: 400px) {
+  .wrap { padding: 10px 8px 30px; }
+  .prod-card-body { padding: 12px; }
+  .prod-card-body img { width: 72px; height: 72px; }
+}
 </style>
+
+  <!-- ===== META PIXEL (Facebook) ===== -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'YOUR_PIXEL_ID');
+  fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- ===== END META PIXEL ===== -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="responsive.css">
 </head>
-<body>
+<body data-page="order">
+  <script>
+  if (typeof fbq !== "undefined") fbq('track', 'InitiateCheckout');
+  </script>
 
 <div class="hdr">
   <h1>🛒 Place Your Order</h1>
@@ -316,14 +390,41 @@ const ADMIN_PHONE = "03133196595";
 const customer = JSON.parse(localStorage.getItem("customer") || "null");
 if (!customer) { alert("Please login first!"); window.location.href = "login.html"; }
 
+// ── THEME ENGINE INIT ─────────────────────────────────────
+if (typeof DelightTheme !== 'undefined') {
+  DelightTheme.apply(ADMIN_PHONE);
+}
+
+function applyHeaderTheme() {
+  if (typeof DelightTheme !== 'undefined') {
+    const t = DelightTheme.getCurrent();   // engine ki asal (taza) theme
+    if (t) {
+      const hdr = document.querySelector('.hdr');
+      if (hdr) hdr.style.background = t.headerGrad;
+      const prodHead = document.querySelector('.prod-card-head');
+      if (prodHead) prodHead.style.background = t.headerGrad;
+      const submitBtn = document.querySelector('.submit-btn');
+      if (submitBtn) submitBtn.style.background = t.headerGrad;
+      const orderTotal = document.querySelector('.order-total');
+      if (orderTotal) orderTotal.style.background = t.headerGrad;
+      const sendAmts = document.querySelectorAll('.send-amt');
+      sendAmts.forEach(el => el.style.background = t.accent);
+      const chipTotal = document.querySelector('.chip-total');
+      if (chipTotal) chipTotal.style.background = t.accent;
+    }
+  }
+}
+document.addEventListener('DOMContentLoaded', applyHeaderTheme);
+document.addEventListener('delight-theme', applyHeaderTheme);
+setTimeout(applyHeaderTheme, 100);
+
 const orderProduct = JSON.parse(localStorage.getItem("orderProduct") || "null");
 const wrap = document.getElementById("wrap");
 
 // ── STATE ─────────────────────────────────────────────────
-let sellerSettings = null;   // seller ka settings (delivery charges)
-let adminSettings  = null;   // admin ka settings (easypaisa/jazzcash accounts)
-let payType        = "";     // "cod" | "advance"
-let payMethod      = "";     // "easypaisa" | "jazzcash"
+let settings       = null;
+let payType        = "";
+let payMethod      = "";
 let selectedProv   = "";
 let screenshotFile = null;
 
@@ -343,17 +444,10 @@ if (!orderProduct) {
 
 async function init() {
   try {
-    // ── MULTI-STORE: Seller ka settings (delivery charges) ──
-    const sellerPhone = orderProduct.sellerPhone || ADMIN_PHONE;
-    const sellerR = await fetch(`${BACKEND}/settings?phone=${sellerPhone}`);
-    sellerSettings = await sellerR.json();
-
-    // ── ADMIN: Sirf admin ka settings (easypaisa/jazzcash) ──
-    const adminR = await fetch(`${BACKEND}/settings?phone=${ADMIN_PHONE}`);
-    adminSettings = await adminR.json();
+    const r = await fetch(`${BACKEND}/settings?phone=${ADMIN_PHONE}`);
+    settings = await r.json();
   } catch(e) {
-    sellerSettings = { delivery: 0, advanceDelivery: 0 };
-    adminSettings  = { easypaisa: {}, jazzcash: {} };
+    settings = { delivery: 0, advanceDelivery: 0, easypaisa: {}, jazzcash: {} };
   }
   render();
 }
@@ -366,16 +460,8 @@ const PROVS = [
 
 // ── HELPERS ───────────────────────────────────────────────
 function getPrice()  { return Number(orderProduct.finalPrice || orderProduct.price || 0); }
-function getCodDel() { return Number(sellerSettings?.delivery || 0); }
-
-// ── LOGIC: Agar seller ne advanceDelivery set ki hai tu wo use karo,
-// warna COD delivery he advance me bhi use karo ──
-function getAdvDel() {
-  const adv = Number(sellerSettings?.advanceDelivery || 0);
-  if (adv > 0) return adv;
-  return getCodDel();  // fallback: COD delivery
-}
-
+function getCodDel() { return Number(settings?.delivery || 0); }
+function getAdvDel() { return Number(settings?.advanceDelivery || 0); }
 function getDel()    { return payType === "cod" ? getCodDel() : getAdvDel(); }
 function getTotal()  { return getPrice() + getDel(); }
 
@@ -384,11 +470,10 @@ function render() {
   const price  = getPrice();
   const codDel = getCodDel();
   const advDel = getAdvDel();
-  const total  = price + advDel; // shown in advance boxes (uses advDel)
+  const total  = price + advDel;
 
-  // ── ADMIN ACCOUNTS: Sirf admin ka (03133196595) ──
-  const hasEP = !!(adminSettings?.easypaisa?.accountNumber);
-  const hasJZ = !!(adminSettings?.jazzcash?.accountNumber);
+  const hasEP = !!(settings?.easypaisa?.accountNumber);
+  const hasJZ = !!(settings?.jazzcash?.accountNumber);
   const hasAdvance = (hasEP || hasJZ) && advDel > 0;
 
   wrap.innerHTML = `
@@ -397,7 +482,7 @@ function render() {
   <div class="prod-card">
     <div class="prod-card-head"><span>📦 Order Summary</span></div>
     <div class="prod-card-body">
-      <img src="${orderProduct.image}" onerror="this.src='https://placehold.co/86x86/ffeedd/e65100?text=IMG'" alt="">
+      <img src="${orderProduct.image}" onerror="this.onerror=null;this.src='https://placehold.co/86x86/ffeedd/e65100?text=IMG'" alt="">
       <div class="prod-info">
         <div class="prod-title">${orderProduct.title}</div>
         ${orderProduct.selectedColor ? `<div class="prod-meta">🎨 Color: ${orderProduct.selectedColor}</div>` : ""}
@@ -430,32 +515,26 @@ function render() {
         </button>` : ""}
       </div>
 
-      <!-- COD DELIVERY BANNER -->
       <div class="del-banner cod-b" id="codBanner">
         <span>🚚 COD Delivery Charges</span>
         <span class="del-price">Rs. ${codDel.toLocaleString()}</span>
       </div>
 
-      <!-- ADVANCE DELIVERY BANNER -->
       ${hasAdvance ? `
       <div class="del-banner adv-b" id="advBanner">
         <span>⚡ Advance Delivery Charges</span>
         <span class="del-price">Rs. ${advDel.toLocaleString()}</span>
       </div>
 
-      <!-- PAYMENT METHOD BUTTONS -->
       <div class="pm-row" id="pmRow" style="display:none">
         ${hasEP ? `<button class="pm-btn" id="epBtn" type="button" onclick="selectPayMethod('easypaisa')">
-          <div class="pm-ic">💚</div>
-          <div class="pm-nm">Easypaisa</div>
+          <div class="pm-ic">💚</div><div class="pm-nm">Easypaisa</div>
         </button>` : ""}
         ${hasJZ ? `<button class="pm-btn" id="jzBtn" type="button" onclick="selectPayMethod('jazzcash')">
-          <div class="pm-ic">❤️</div>
-          <div class="pm-nm">JazzCash</div>
+          <div class="pm-ic">❤️</div><div class="pm-nm">JazzCash</div>
         </button>` : ""}
       </div>
 
-      <!-- EASYPAISA BOX -->
       ${hasEP ? `
       <div class="acct-box" id="epBox">
         <div class="send-amt">Send: Rs. ${total.toLocaleString()}</div>
@@ -463,15 +542,14 @@ function render() {
           <div>
             <div class="acct-lbl">Easypaisa Account</div>
             <div class="acct-lbl">👉 Raast Till Payment</div>
-            <div class="acct-num" id="epNum">${adminSettings.easypaisa.accountNumber}</div>
-            ${adminSettings.easypaisa.businessName ? `<div class="acct-name">${adminSettings.easypaisa.businessName}</div>` : ""}
+            <div class="acct-num" id="epNum">${settings.easypaisa.accountNumber}</div>
+            ${settings.easypaisa.businessName ? `<div class="acct-name">${settings.easypaisa.businessName}</div>` : ""}
           </div>
           <button class="copy-btn" onclick="copyNum('epNum')">📋 Copy</button>
         </div>
-        ${adminSettings.easypaisa.qrCode ? `<img src="${adminSettings.easypaisa.qrCode}" class="qr-img" alt="QR Code">` : ""}
+        ${settings.easypaisa.qrCode ? `<img src="${settings.easypaisa.qrCode}" class="qr-img" alt="QR Code">` : ""}
       </div>` : ""}
 
-      <!-- JAZZCASH BOX -->
       ${hasJZ ? `
       <div class="acct-box" id="jzBox">
         <div class="send-amt">Send: Rs. ${total.toLocaleString()}</div>
@@ -479,15 +557,14 @@ function render() {
           <div>
             <div class="acct-lbl">JazzCash Account</div>
             <div class="acct-lbl">👉 Raast Till Payment</div>
-            <div class="acct-num" id="jzNum">${adminSettings.jazzcash.accountNumber}</div>
-            ${adminSettings.jazzcash.businessName ? `<div class="acct-name">${adminSettings.jazzcash.businessName}</div>` : ""}
+            <div class="acct-num" id="jzNum">${settings.jazzcash.accountNumber}</div>
+            ${settings.jazzcash.businessName ? `<div class="acct-name">${settings.jazzcash.businessName}</div>` : ""}
           </div>
           <button class="copy-btn" onclick="copyNum('jzNum')">📋 Copy</button>
         </div>
-        ${adminSettings.jazzcash.qrCode ? `<img src="${adminSettings.jazzcash.qrCode}" class="qr-img" alt="QR Code">` : ""}
+        ${settings.jazzcash.qrCode ? `<img src="${settings.jazzcash.qrCode}" class="qr-img" alt="QR Code">` : ""}
       </div>` : ""}
 
-      <!-- SCREENSHOT UPLOAD -->
       <div id="ssSection" style="display:none">
         <label class="ss-label" for="ssInput">
           <span class="ss-icon">📸</span>
@@ -505,7 +582,7 @@ function render() {
   <div class="order-total" id="orderTotal">
     <div>
       <div class="ot-label">Total Price</div>
-      <div class="ot-label" id="totalType" style="font-size:11px; margin-top:2px;"></div>
+      <div class="ot-label" id="totalType" style="font-size:12px;opacity:0.8;"></div>
     </div>
     <div class="ot-amount" id="totalAmt"></div>
   </div>
@@ -514,17 +591,8 @@ function render() {
   <div class="sec">
     <div class="sec-title">📋 Delivery Details</div>
     <div class="sec-body">
-
-      <div class="field">
-        <label>Your Name *</label>
-        <input type="text" id="fName" placeholder="Full Name">
-      </div>
-
-      <div class="field">
-        <label>Phone Number *</label>
-        <input type="tel" id="fPhone" placeholder="03xxxxxxxxx" maxlength="11" inputmode="numeric">
-      </div>
-
+      <div class="field"><label>Your Name *</label><input type="text" id="fName" placeholder="Full Name"></div>
+      <div class="field"><label>Phone Number *</label><input type="tel" id="fPhone" placeholder="03xxxxxxxxx" maxlength="11" inputmode="numeric"></div>
       <div class="field">
         <label>Province / Region *</label>
         <button type="button" class="prov-btn" id="provBtn" onclick="toggleProv()">
@@ -538,30 +606,18 @@ function render() {
             </div>`).join("")}
         </div>
       </div>
-
-      <div class="field">
-        <label>City *</label>
-        <input type="text" id="fCity" placeholder="Lahore, Karachi, Peshawar...">
-      </div>
-
-      <div class="field">
-        <label>Area / Zone *</label>
-        <input type="text" id="fZone" placeholder="e.g: DHA, Saddar...">
-      </div>
-
-      <div class="field">
-        <label>Full Address *</label>
-        <textarea id="fAddr" rows="3" placeholder="Full address..."></textarea>
-      </div>
-
+      <div class="field"><label>City *</label><input type="text" id="fCity" placeholder="Lahore, Karachi, Peshawar..."></div>
+      <div class="field"><label>Area / Zone *</label><input type="text" id="fZone" placeholder="e.g: DHA, Saddar..."></div>
+      <div class="field"><label>Full Address *</label><textarea id="fAddr" rows="3" placeholder="Full address..."></textarea></div>
     </div>
   </div>
 
-  <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">
-    ✅ Confirm Order
-  </button>
+  <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">✅ Confirm Order</button>
   <div style="height:20px"></div>
   `;
+
+  applyHeaderTheme();
+  setTimeout(applyHeaderTheme, 50);
 }
 
 // ── PAY TYPE ──────────────────────────────────────────────
@@ -574,23 +630,19 @@ function selectPayType(type) {
   const del    = type === "cod" ? getCodDel() : getAdvDel();
   const total  = price + del;
 
-  // Buttons
   const codBtn = document.getElementById("codBtn");
   const advBtn = document.getElementById("advBtn");
   if (codBtn) codBtn.classList.toggle("sel-cod", type === "cod");
   if (advBtn) advBtn.classList.toggle("sel-adv", type === "advance");
 
-  // Delivery banners
   const codB = document.getElementById("codBanner");
   const advB = document.getElementById("advBanner");
   if (codB) codB.classList.toggle("show", type === "cod");
   if (advB) advB.classList.toggle("show", type === "advance");
 
-  // Advance method row
   const pmRow = document.getElementById("pmRow");
   if (pmRow) pmRow.style.display = type === "advance" ? "flex" : "none";
 
-  // Hide account boxes
   ["epBox","jzBox","ssSection"].forEach(id => {
     const el = document.getElementById(id);
     if (el) { el.classList.remove("show"); el.style.display = "none"; }
@@ -600,22 +652,21 @@ function selectPayType(type) {
   const ssP = document.getElementById("ssPreview");
   if (ssP) ssP.style.display = "none";
 
-  // Price chips
   document.getElementById("delChip").innerHTML  = `Delivery <b>Rs. ${del.toLocaleString()}</b>`;
   document.getElementById("totalChip").textContent = `Total  Rs. ${total.toLocaleString()}`;
 
-  // Order total box
   const ot = document.getElementById("orderTotal");
   ot.classList.add("show");
   document.getElementById("totalAmt").textContent = `Rs. ${total.toLocaleString()}`;
   document.getElementById("totalType").textContent =
     type === "cod" ? "(Cash on Delivery)" : "(Advance Payment)";
+
+  applyHeaderTheme();
 }
 
 // ── PAY METHOD ────────────────────────────────────────────
 function selectPayMethod(method) {
   payMethod = method;
-
   const epBtn     = document.getElementById("epBtn");
   const jzBtn     = document.getElementById("jzBtn");
   const epBox     = document.getElementById("epBox");
@@ -634,7 +685,6 @@ function selectPayMethod(method) {
     jzBtn?.classList.add("sel-jz");
     jzBox.classList.add("show"); jzBox.style.display = "block";
   }
-
   if (ssSection) ssSection.style.display = "block";
 }
 
@@ -693,7 +743,6 @@ async function handleSubmit() {
   const zone  = document.getElementById("fZone")?.value?.trim();
   const addr  = document.getElementById("fAddr")?.value?.trim();
 
-  // ── VALIDATION ──
   if (!payType)                        return toast("⚠️ Please select a payment type");
   if (!name)                           return toast("⚠️ Please enter your name");
   if (!phone || phone.length < 11)     return toast("⚠️ Please enter a valid 11-digit phone number");
@@ -706,20 +755,18 @@ async function handleSubmit() {
     if (!screenshotFile)               return toast("⚠️ Please upload payment screenshot");
   }
 
-  // ── CALCULATE TOTALS ──
   const price  = getPrice();
   const del    = getDel();
   const total  = price + del;
 
-  // ── BUILD ORDER PAYLOAD ──
   const orderData = {
     buyerName:    name,
-    buyerPhone:   customer.phone,   // account phone (logged-in user)
-    addressPhone: phone,            // delivery contact number
+    buyerPhone:   customer.phone,
+    addressPhone: phone,
     address:      `${selectedProv}, ${city}, ${zone}, ${addr}`,
     product: {
       title:       orderProduct.title,
-      price:       payType === "advance" ? 0 : itemPrice,    
+      price:       payType === "advance" ? 0 : price,
       color:       orderProduct.selectedColor || "N/A",
       size:        orderProduct.selectedSize  || "N/A",
       image:       orderProduct.image,
@@ -729,15 +776,13 @@ async function handleSubmit() {
     sellerPhone: orderProduct.sellerPhone || ADMIN_PHONE,
   };
 
-  // ── SHOW LOADER ──
-  const overlay   = document.getElementById("overlay");
+  const overlay    = document.getElementById("overlay");
   const overlayMsg = document.getElementById("overlayMsg");
-  const submitBtn = document.getElementById("submitBtn");
+  const submitBtn  = document.getElementById("submitBtn");
   overlay.classList.add("show");
   submitBtn.disabled = true;
 
   try {
-    // ── STEP 1: Place order ──
     overlayMsg.textContent = "Placing your order...";
     const res  = await fetch(`${BACKEND}/place-order`, {
       method:  "POST",
@@ -749,12 +794,9 @@ async function handleSubmit() {
 
     const orderId = json.order?.id || json.orderId || json.id || Date.now();
 
-    // ── STEP 2: Submit advance payment proof ──
     if (payType === "advance" && screenshotFile) {
       overlayMsg.textContent = "Uploading payment proof...";
-
       const transactionId = `SS-${Date.now()}-${Math.floor(Math.random() * 9000 + 1000)}`;
-
       const fd = new FormData();
       fd.append("buyerName",     name);
       fd.append("buyerPhone",    customer.phone);
@@ -767,11 +809,9 @@ async function handleSubmit() {
 
       const payRes  = await fetch(`${BACKEND}/payment/submit`, { method: "POST", body: fd });
       const payJson = await payRes.json();
-
       if (!payRes.ok) throw new Error(payJson.message || "Payment proof upload failed");
     }
 
-    // ── STEP 3: Redirect ──
     overlay.classList.remove("show");
     window.location.href = "thanks.html";
 
@@ -785,6 +825,13 @@ async function handleSubmit() {
 
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  if (typeof fbq !== 'undefined') {
+    fbq('track', 'InitiateCheckout', { content_type: 'product', currency: 'PKR' });
+  }
+});
 </script>
 </body>
 </html>

@@ -2,40 +2,69 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="themeEngine.js"></script>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Delightpk">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="pwa.js" defer></script>
+
   <link rel="stylesheet" href="itemDetails.css">
-  <meta name="theme-color" content="#ff6b00">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DelightPK">
-<link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icon-192.png">
-  <title>Item Details - Delightpk</title>
+  <title>Product Details - Delightpk</title>
+
+  <!-- ===== META PIXEL (Facebook) ===== -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+
+  // Initialize Pixel
+  fbq('init', 'YOUR_PIXEL_ID');
+
+  // PageView - every page
+  fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- ===== END META PIXEL ===== -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e9ebee">
+  <link rel="stylesheet" href="responsive.css">
 </head>
-<body>
+<body data-page="item">
 
   <!-- 🔥 SHARE BUTTON -->
-  <button class="share-btn" onclick="openShareModal()" title="Share Product">
-    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+  <button class="share-btn fab-btn" onclick="openShareModal()" title="Share Product" aria-label="Share this product">
+    <svg class="fab-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/>
+    </svg>
   </button>
 
   <!-- 🔥 SHARE MODAL -->
-  <div class="share-modal" id="shareModal" onclick="if(event.target===this)closeShareModalDirect()">
+  <div class="share-modal" id="shareModal" onclick="closeShareModal(event)">
     <div class="share-sheet" onclick="event.stopPropagation()">
       <button class="close-share" onclick="closeShareModalDirect()">&times;</button>
       <h3>Share Product</h3>
-      <div class="share-options">
+        <div class="share-options">
         <div class="share-option" onclick="shareVia('whatsapp')">
-          <div><img src="Delight icons/whatsapp.png" class="share-icon"></div>
+          <div><img src="Delight icons/whatsapp.png"class="share-icon whatsapp"></div>
           <span class="share-label">WhatsApp</span>
         </div>
         <div class="share-option" onclick="shareVia('facebook')">
-          <div><img src="Delight icons/facebook.png" class="share-icon"></div>
+          <div><img src="Delight icons/facebook.png" class="share-icon facebook"></div>
           <span class="share-label">Facebook</span>
         </div>
         <div class="share-option" onclick="shareVia('sms')">
-          <div><img src="Delight icons/sms.png" class="share-icon"></div>
+          <div><img src="Delight icons/sms.png"class="share-icon sms"></div>
           <span class="share-label">SMS</span>
         </div>
         <div class="share-option" onclick="copyLink()">
@@ -44,30 +73,37 @@
         </div>
       </div>
       <div class="share-link-box">
-        <input type="text" id="shareLink" readonly>
+        <input type="text" id="shareLink" readonly aria-label="Product share link">
         <button class="copy-btn" onclick="copyLink()">Copy</button>
       </div>
     </div>
   </div>
 
   <!-- 👜 Cart Bag -->
-  <div class="cart-bag" onclick="goToCart()">
-    <a href="#" onclick="event.preventDefault();">
-      <img src="Delight icons/Bag.png" width="23" height="23" alt="Cart">
+  <div class="cart-bag fab-btn" role="button" aria-label="Shopping cart">
+    <a href="cart.html" id="cartLink" class="fab-inner">
+      <svg class="fab-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM5.17 5H2V3H0v2h2l3.6 7.59L4.25 15C4.09 15.32 4 15.65 4 16c0 1.1.9 2 2 2h14v-2H6.42c-.14 0-.25-.11-.25-.25l.03-.12L7.1 14h9.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21 5H5.17z"/>
+      </svg>
       <span id="cartCount" class="cart-count">0</span>
     </a>
   </div>
 
   <!-- 🔙 Home Bar -->
-  <div class="bar">
-    <a href="index.html"><img src="Delight icons/Home.png" width="23" height="22" alt="Home"></a>
+  <div class="bar fab-btn" role="button" aria-label="Go to home page">
+    <a onclick="history.back()" class="fab-inner">
+      <svg class="fab-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+      </svg>
+    </a>
   </div>
 
   <!-- Item Details -->
   <div class="item-details">
     <div class="slider-container">
       <div class="slider" id="imageSlider"></div>
-      <button class="fullscreen-zoom-btn" onclick="openFullscreenViewer()">
+      <!-- 🔥 FULLSCREEN ZOOM BUTTON -->
+      <button class="fullscreen-zoom-btn" id="fullscreenZoomBtn" onclick="openFullscreenViewer()" title="View Fullscreen" aria-label="View image fullscreen">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="white">
           <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
         </svg>
@@ -75,6 +111,7 @@
     </div>
     <div class="dots" id="dotsContainer"></div>
 
+    <!-- ⭐ RATING HEADER -->
     <div class="rating-header" id="ratingHeader">
       <span class="rating-stars" id="ratingStars"></span>
       <span class="rating-score" id="ratingScore"></span>
@@ -87,9 +124,11 @@
 
     <h1 id="title"></h1>
 
+    <!-- Color & Size Section placeholders -->
     <div id="colorOptionsContainer" class="color-options"></div>
     <div class="size-options"></div>
 
+    <!-- Product Description Section -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 
     <div class="section">
@@ -98,9 +137,9 @@
         <span class="arrow"><span class="material-icons">expand_more</span></span>
       </div>
       <div class="section-content">
-        <div id="description"></div>
+        <div id="description">Product description will appear here...</div>
       </div>
-    </div>
+    </div> 
 
     <div class="section">
       <div class="section-header" onclick="toggleSection(this)">
@@ -108,7 +147,9 @@
         <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
       </div>
       <div class="section-content">
-        <p>Delivery will arrive at your address within 3-5 days.<br>No advance payment required.<br>Safe & secure Cash on Delivery available ✅</p>
+        <p>Delivery will arrive at your address within 3-5 days.<br>
+        No advance payment required.<br>
+        Safe & secure Cash on Delivery available ✅</p>
       </div>
     </div>
 
@@ -141,6 +182,7 @@
       </button>
     </div>
 
+    <!-- Font Awesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   </div>
 
@@ -164,26 +206,18 @@
     </div>
   </div>
 
-  <!-- ══════════════════════════════════════════
-       FULLSCREEN VIEWER — with zoom + swipe + video
-       ══════════════════════════════════════════ -->
-  <div class="fullscreen-viewer" id="fullscreenViewer">
+  <!-- 🔥 FULLSCREEN IMAGE VIEWER MODAL -->
+  <div class="fullscreen-viewer" id="fullscreenViewer" role="dialog" aria-label="Fullscreen image viewer">
     <div class="fullscreen-overlay" onclick="closeFullscreenViewer()"></div>
     <div class="fullscreen-content">
-      <button class="fullscreen-close" onclick="closeFullscreenViewer()">✕</button>
-
-      <!-- Media Wrapper (image or video shown here) -->
+      <button class="fullscreen-close" onclick="closeFullscreenViewer()" aria-label="Close fullscreen view">✕</button>
       <div class="fullscreen-image-container" id="fullscreenImageContainer">
-        <!-- img/video injected by JS -->
+        <img id="fullscreenImage" src="" alt="Fullscreen View">
       </div>
-
-      <!-- Zoom hint -->
-      <div class="zoom-hint" id="zoomHint">Pinch to zoom • Swipe to browse</div>
-
       <div class="fullscreen-controls">
-        <button class="fullscreen-prev" onclick="changeFullscreenImage(-1)">❮</button>
+        <button class="fullscreen-prev" onclick="changeFullscreenImage(-1)" aria-label="Previous image">❮</button>
         <span class="fullscreen-counter" id="fullscreenCounter">1 / 1</span>
-        <button class="fullscreen-next" onclick="changeFullscreenImage(1)">❯</button>
+        <button class="fullscreen-next" onclick="changeFullscreenImage(1)" aria-label="Next image">❯</button>
       </div>
       <div class="fullscreen-dots" id="fullscreenDots"></div>
     </div>
@@ -197,10 +231,12 @@
         <h3>Write a Review</h3>
         <button class="review-modal-close" onclick="closeReviewModal()">✕</button>
       </div>
+
       <div class="review-product-info">
         <img src="" alt="Product" id="reviewProductImg">
         <span id="reviewProductTitle"></span>
       </div>
+
       <div class="review-star-select">
         <p>How would you rate this product?</p>
         <div class="star-rating-input-daraz" id="starRatingInputDaraz">
@@ -212,8 +248,10 @@
         </div>
         <div class="rating-text" id="ratingText">Tap a star to rate</div>
       </div>
+
       <div class="review-form-fields">
         <textarea id="reviewMessageDaraz" placeholder="Share your experience with this product..." rows="4"></textarea>
+
         <div class="review-photo-upload">
           <label>Add Photos (optional)</label>
           <div class="photo-upload-area" onclick="document.getElementById('reviewPhotoInput').click()">
@@ -224,6 +262,7 @@
           <div class="review-photo-preview" id="reviewPhotoPreview"></div>
         </div>
       </div>
+
       <button class="submit-review-daraz" id="submitReviewBtn" onclick="submitReviewDaraz()">Submit Review</button>
     </div>
   </div>
@@ -242,10 +281,48 @@
   </div>
 
   <script src="itemDetails.js"></script>
+
+
+  <!-- META PIXEL: ViewContent - Product Page (Shopify style) -->
   <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js');
-}
-</script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Product naam aur price dynamically milta hai
+    var productName = document.querySelector('h1, h2, .product-title, #productName')?.innerText || document.title;
+    var priceEl = document.querySelector('.price, #productPrice, [class*="price"]');
+    var price = 0;
+    if (priceEl) {
+      var priceText = priceEl.innerText.replace(/[^0-9.]/g, '');
+      price = parseFloat(priceText) || 0;
+    }
+
+    fbq('track', 'ViewContent', {
+      content_name: productName,
+      content_category: 'Product',
+      content_type: 'product',
+      currency: 'PKR',
+      value: price
+    });
+
+    // Add to Cart button tracking
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('[onclick*="addToCart"], .add-cart-btn, #addToCartBtn, [class*="add-cart"]')) {
+        fbq('track', 'AddToCart', {
+          content_name: productName,
+          content_type: 'product',
+          currency: 'PKR',
+          value: price
+        });
+      }
+      // WhatsApp Order tracking
+      if (e.target.closest('a[href*="wa.me"], a[href*="whatsapp"]')) {
+        fbq('track', 'Contact', {
+          content_name: productName,
+          content_category: 'WhatsApp Order'
+        });
+      }
+    });
+  });
+  </script>
+
 </body>
 </html>

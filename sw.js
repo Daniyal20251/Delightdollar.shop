@@ -1,84 +1,54 @@
-// Delight PK Service Worker
-const CACHE_NAME = 'delightpk-v1';
-const OFFLINE_URL = '/offline.html';
-
-const PRECACHE_URLS = [
-  '/',
-  '/index.html',
-  '/Categories.html',
-  '/cart.html',
-  '/myorders.html',
-  '/profile.html',
-  '/manifest.json',
-  '/offline.html'
+/* Delightpk service worker
+   - HTML/JS/CSS: pehle network (hamesha fresh code), offline ho to cache
+   - Images: cache-first
+   - Cross-origin (API, fonts, CDN) ko haath nahi lagata */
+const VERSION = 'dlpk-v3';
+const CACHE = VERSION + '-assets';
+const PRECACHE = [
+  './', './offline.html', './Store.css', './index.js', './themeEngine.js',
+  './pwa.js', './responsive.css', './Delightpk.png', './icon-192.png', './icon-512.png'
 ];
 
-// Install
-self.addEventListener('install', event => {
+self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return cache.addAll(PRECACHE_URLS).catch(() => {
-        // Some pages might not exist, ignore errors
-        return Promise.resolve();
-      });
-    })
+    caches.open(CACHE)
+      .then((cache) => Promise.allSettled(PRECACHE.map((u) => cache.add(u))))
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
-// Activate
-self.addEventListener('activate', event => {
+self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
-      )
-    )
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
-// Fetch
-self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isImage = req.destination === 'image';
+
+  if (isImage) {
+    event.respondWith(
+      caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+        return res;
+      }))
+    );
+    return;
+  }
 
   event.respondWith(
-    fetch(event.request)
-      .then(response => {
-        // Cache successful responses
-        if (response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
-        }
-        return response;
-      })
-      .catch(() => {
-        // Return cached version or offline page
-        return caches.match(event.request).then(cached => {
-          return cached || caches.match(OFFLINE_URL);
-        });
-      })
-  );
-});
-
-// Push Notifications
-self.addEventListener('push', event => {
-  const data = event.data ? event.data.json() : {};
-  const title = data.title || 'Delight PK';
-  const options = {
-    body: data.body || 'Aapke liye naya update hai!',
-    icon: '/icon-192.png',
-    badge: '/icon-192.png',
-    vibrate: [200, 100, 200],
-    data: { url: data.url || '/' }
-  };
-  event.waitUntil(self.registration.showNotification(title, options));
-});
-
-// Notification Click
-self.addEventListener('notificationclick', event => {
-  event.notification.close();
-  event.waitUntil(
-    clients.openWindow(event.notification.data.url || '/')
+    fetch(req).then((res) => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      return res;
+    }).catch(() =>
+      caches.match(req).then((hit) => hit || (req.mode === 'navigate' ? caches.match('./offline.html') : Response.error()))
+    )
   );
 });

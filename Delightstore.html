@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="themeEngine.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Delightpk - Shops</title>
@@ -16,8 +17,42 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DelightPK">
-<link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="pwa.js" defer></script>
+
+  <!-- ===== FACEBOOK PIXEL ===== -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', 'YOUR_PIXEL_ID');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- ===== END FACEBOOK PIXEL ===== -->
+
+  <!-- ===== WHATSAPP CLICK TRACKING ===== -->
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // WhatsApp links par click tracking
+    document.querySelectorAll('a[href*="wa.me"], a[href*="whatsapp"]').forEach(function(link) {
+      link.addEventListener('click', function() {
+        if(typeof fbq !== 'undefined') {
+          fbq('track', 'Contact', {contact_method: 'WhatsApp'});
+        }
+      });
+    });
+  });
+  </script>
+  <!-- ===== END WHATSAPP TRACKING ===== -->
 </head>
   <style>
     /* ── Stores Grid ── */
@@ -165,7 +200,7 @@
 
   <!-- ===== BOTTOM NAV ===== -->
   <nav class="bar">
-    <a href="index.html" id="homeLink" class="active">
+    <a href="#" id="homeLink" class="active">
       <img src="Delight icons/Home.png" width="22" height="22" alt="Home">
       <span>Home</span>
     </a>
@@ -303,10 +338,5 @@
       storeSearch.focus();
     });
   </script>
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js');
-}
-</script>
 </body>
 </html>

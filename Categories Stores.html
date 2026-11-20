@@ -2,137 +2,151 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="Categories.css">
-<meta name="theme-color" content="#ff6b00">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DelightPK">
-<link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icon-192.png">
-<title>Category - Delight.pk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="themeEngine.js"></script>
+  <script src="store-config.js"></script>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Delightpk">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="pwa.js" defer></script>
 
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="Categories.css">
+<title>Categories - Delightpk</title>
+<!-- ===== META PIXEL (Facebook) ===== -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+
+  // Initialize Pixel
+  fbq('init', 'YOUR_PIXEL_ID');
+
+  // PageView - every page
+  fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- ===== END META PIXEL ===== -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e9ebee">
+  <link rel="stylesheet" href="responsive.css">
 </head>
-<body>
-  
-<!-- 🔥 UPDATED HEADER - Store Name & Logo from API -->
+<body data-page="categories">
+
+<!-- HEADER -->
 <header class="main-header">
   <div class="header-left">
-   <div class="logo-wrap">
-    <img id="storeLogo" src="Delight icons/store.png"width="36" height="36" alt="logo" >
-   </div>
-    <h1 class="brand-name" id="storeName">Loading...</h1>
+    <div class="logo-wrap">
+      <img id="storeLogo" src="Delight icons/Delightpk.png" alt="logo">
+    </div>
+    <div class="brand-name" id="storeName">Delightpk</div>
   </div>
+
 </header>
 
-<!-- Sidebar -->
+<!-- SIDEBAR -->
 <div class="sidebar" id="sidebar">
   <div class="sidebar-item active" data-cat="Men Fashion">
     <img src="Category icons/men.png" alt="Men Fashion">
-    Men Fashion
+    <span>Men Fashion</span>
   </div>
   <div class="sidebar-item" data-cat="Women Fashion">
     <img src="Category icons/women.png" alt="Women Fashion">
-    Women Fashion
+    <span>Women</span>
   </div>
   <div class="sidebar-item" data-cat="Mobiles">
     <img src="Category icons/mobile.png" alt="Mobiles">
-    Mobiles
+    <span>Mobiles</span>
   </div>
   <div class="sidebar-item" data-cat="Mobile Accessories">
     <img src="Category icons/mobile Accessories.png" alt="Mobile Accessories">
-    Accessories
+    <span>Accessories</span>
   </div>
   <div class="sidebar-item" data-cat="Electronics">
     <img src="Category icons/electronics.png" alt="Electronics">
-    Electronics
+    <span>Electronics</span>
   </div>
   <div class="sidebar-item" data-cat="Beauty Products">
     <img src="Category icons/beauty category.png" alt="Beauty">
-    Beauty
+    <span>Beauty</span>
   </div>
   <div class="sidebar-item" data-cat="Home & Living">
     <img src="Category icons/home category.png" alt="Home">
-    Home & Living
+    <span>Home</span>
   </div>
   <div class="sidebar-item" data-cat="Watches">
     <img src="Category icons/clock.png" alt="Watches">
-    Watches
+    <span>Watches</span>
   </div>
   <div class="sidebar-item" data-cat="Shoes">
     <img src="Category icons/shoes category.png" alt="Shoes">
-    Shoes
+    <span>Shoes</span>
   </div>
   <div class="sidebar-item" data-cat="Bags">
     <img src="Category icons/bag.png" alt="Bags">
-    Bags
+    <span>Bags</span>
   </div>
   <div class="sidebar-item" data-cat="Jewelry">
     <img src="Category icons/jewelry category.png" alt="Jewelry">
-    Jewelry
+    <span>Jewelry</span>
   </div>
   <div class="sidebar-item" data-cat="Baby Products">
     <img src="Category icons/baby.png" alt="Baby">
-    Baby
+    <span>Baby</span>
   </div>
   <div class="sidebar-item" data-cat="Sports Items">
     <img src="Category icons/sports.png" alt="Sports">
-    Sports
+    <span>Sports</span>
   </div>
   <div class="sidebar-item" data-cat="Gaming">
     <img src="Category icons/game.png" alt="Gaming">
-    Gaming
+    <span>Gaming</span>
   </div>
   <div class="sidebar-item" data-cat="Computer Accessories">
     <img src="Category icons/laptop.png" alt="Computer">
-    Computer
+    <span>Computer</span>
   </div>
   <div class="sidebar-item" data-cat="Other">
     <img src="Category icons/other.png" alt="Other">
-    Other
+    <span>Other</span>
   </div>
 </div>
 
-<!-- Content -->
+<!-- CONTENT -->
 <div class="content" id="contentArea"></div>
-  <!-- ===== BOTTOM NAV ===== -->
-  <nav class="bar">
-    <a href="#" id="homeLink">
-      <img src="Delight icons/Home.png" width="22" height="22" alt="Home">
-      <span>Home</span>
-    </a>
-    <a href="#" id="categoriesLink" class="active">
-      <img src="Delight icons/Categories.png" width="22" height="22" alt="Categories">
-      <span>Categories</span>
-    </a>
-    <a href="#" id="cartLink">
-      <img src="Delight icons/Cart.png" width="22" height="22" alt="Cart">
-      <span>Cart</span>
-    </a>
-    <a href="#" id="profileLink">
-      <img src="Delight icons/Profile.png" width="22" height="22" alt="Profile">
-      <span>Profile</span>
-    </a>
-  </nav>
 
-  
-  <!-- 🔥 NAVIGATION FIX SCRIPT -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      const sellerPhone = urlParams.get("phone");
-      
-      if (sellerPhone) {
-        document.getElementById("homeLink").href = `Store.html?phone=${sellerPhone}`;
-        document.getElementById("categoriesLink").href = `Categories Stores.html?phone=${sellerPhone}`;
-        document.getElementById("cartLink").href = `Cart Stores.html?phone=${sellerPhone}`;
-        document.getElementById("profileLink").href = `Profile Stores.html?phone=${sellerPhone}`;
-      }
-    });
-  </script>
+<!-- BOTTOM NAV — Changed from div to nav to match themeEngine selector -->
+<nav class="bar">
+  <a href="index.html">
+    <img src="Delight icons/Home.png" width="22" height="22" alt="Home">
+    <span>Home</span>
+  </a>
+  <a href="Categories Stores.html" class="active">
+    <img src="Delight icons/Categories.png" width="22" height="22" alt="Categories">
+    <span>Categories</span>
+  </a>
+  <a href="Cart Stores.html">
+    <img src="Delight icons/Cart.png" width="22" height="22" alt="Cart">
+    <span>Cart</span>
+  </a>
+  <a href="Profile Stores.html">
+    <img src="Delight icons/Profile.png" width="22" height="22" alt="Profile">
+    <span>Profile</span>
+  </a>
+</nav>
 
 <script>
+
 const categories = {
   "Men Fashion": ["T-Shirts", "Jeans", "Shoes", "Watches", "Caps"],
   "Women Fashion": ["Dresses", "Handbags", "Jewelry Sets", "Sandals", "Makeup Kits"],
@@ -226,57 +240,31 @@ const subcategoryIcons = {
   "Other Things": "Category icons/other.png"
 };
 
-const urlParams = new URLSearchParams(window.location.search);
-const sellerPhone = urlParams.get("phone");
-
 async function loadStoreInfo() {
-  if (!sellerPhone) return;
-  
-  try {
-    const res = await fetch("https://delight-backend--araindaniyalo2.replit.app/all-stores");
-    const allStores = await res.json();
-    const store = allStores.find(s => s.phone === sellerPhone);
-    
-    if (store) {
-      document.getElementById("storeName").textContent = store.name || "DELIGHT.PK";
-      if (store.logo) {
-        document.getElementById("storeLogo").src = store.logo;
-      }
-    }
-  } catch (err) {
-    console.error("Error loading store info:", err);
-  }
-}
-
-function fixNavigation() {
-  if (!sellerPhone) return;
-  
-  document.getElementById("homeLink").href = `Store.html?phone=${sellerPhone}`;
-  document.getElementById("categoriesLink").href = `Categories Stores.html?phone=${sellerPhone}`;
-  document.getElementById("cartLink").href = `Cart Stores.html?phone=${sellerPhone}`;
-  document.getElementById("profileLink").href = `Profile Stores.html?phone=${sellerPhone}`;
+  await window.STORE_READY;
+  document.getElementById("storeName").textContent = STORE_CONFIG.name;
+  document.getElementById("storeLogo").src = STORE_CONFIG.logo;
 }
 
 function showSubcategories(catName) {
   const area = document.getElementById('contentArea');
+  const subs = categories[catName] || [];
   area.innerHTML = `
     <h2>${catName}</h2>
     <div class="sub-grid">
-      ${categories[catName]
-        .map(sub => `
-          <div class="sub-item" data-value="${catName} - ${sub}">
-            <img src="${subcategoryIcons[sub] || 'Category icons/default.png'}" alt="${sub}">
-            <span>${sub}</span>
-          </div>
-        `)
-        .join("")}
+      ${subs.map((sub, i) => `
+        <div class="sub-item" data-value="${catName} - ${sub}" style="animation-delay:${i * 40}ms">
+          <img src="${subcategoryIcons[sub] || 'Category icons/default.png'}" alt="${sub}" onerror="this.onerror=null;this.src='Category icons/other.png'">
+          <span>${sub}</span>
+        </div>
+      `).join("")}
     </div>
   `;
 
   document.querySelectorAll('.sub-item').forEach(el => {
     el.addEventListener('click', () => {
       const selectedCategory = el.dataset.value;
-      window.location.href = `Category Results Stores.html?category=${encodeURIComponent(selectedCategory)}&phone=${sellerPhone}`;
+      window.location.href = storeUrl(`Category Results Stores.html?category=${encodeURIComponent(selectedCategory)}`);
     });
   });
 }
@@ -286,19 +274,30 @@ document.querySelectorAll('.sidebar-item').forEach(btn => {
     document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
     btn.classList.add('active');
     showSubcategories(btn.dataset.cat);
+    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
 });
 
 document.addEventListener("DOMContentLoaded", () => {
   loadStoreInfo();
-  fixNavigation();
   showSubcategories("Men Fashion");
+
+  // ── THEME: Apply seller's selected theme ──
+  if (typeof DelightTheme !== "undefined") {
+    DelightTheme.apply("03133196595");
+  }
 });
 </script>
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js');
-}
-</script>
+
+
+  <!-- META PIXEL: ViewContent - Categories -->
+  <script>
+  fbq('track', 'ViewContent', {
+    content_name: 'Categories Page',
+    content_category: 'Categories',
+    content_type: 'product_group'
+  });
+  </script>
+
 </body>
 </html>

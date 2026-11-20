@@ -2,66 +2,81 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="Cart.css">
-<meta name="theme-color" content="#ff6b00">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DelightPK">
-<link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icon-192.png">
-<title>Your Cart - Delightpk</title>
+<title>Your Cart - delightpk.shop</title>
+
+<script src="themeEngine.js"></script>
+  <script src="store-config.js"></script>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Delightpk">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="pwa.js" defer></script>
+
+
+  <!-- ===== META PIXEL (Facebook) ===== -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+
+  fbq('init', 'YOUR_PIXEL_ID');
+  fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- ===== END META PIXEL ===== -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e9ebee">
+  <link rel="stylesheet" href="responsive.css">
 </head>
-<body>
+<body data-page="cart">
 
 <!-- ====== HEADER ====== -->
-<div class="cart-header">
+<header class="cart-header">
   <h2>Your Cart</h2>
   <p>Review your items before checkout</p>
-</div>
+</header>
 
-<div id="cartContainer"></div>
-<div class="total" id="totalPrice">Total: Rs. 0</div>
-<button class="buy-all-btn" id="buyBtn" onclick="goToOrderPage()">Buy All</button>
-<button class="continue-btn" id="continueBtn" style="display:none;" onclick="goHome()">Continue Shopping</button>
+<!-- ====== SCROLLABLE CONTENT WRAPPER ====== -->
+<div class="cart-scroll-wrapper">
+  <div id="cartContainer"></div>
+  <div class="total" id="totalPrice">Total: Rs. 0</div>
+  <button class="buy-all-btn buy-btn" id="buyBtn" onclick="goToOrderPage()">Buy All</button>
+  <button class="continue-btn buy-btn" id="continueBtn" style="display:none;" onclick="goHome()">Continue Shopping</button>
+</div>
 
   <!-- ===== BOTTOM NAV ===== -->
   <nav class="bar">
-    <a href="#" id="homeLink">
+    <a href="index.html" id="homeLink">
       <img src="Delight icons/Home.png" width="22" height="22" alt="Home">
       <span>Home</span>
     </a>
-    <a href="#" id="categoriesLink">
+    <a href="Categories Stores.html" id="categoriesLink">
       <img src="Delight icons/Categories.png" width="22" height="22" alt="Categories">
       <span>Categories</span>
     </a>
-    <a href="#" id="cartLink" class="active">
+    <a href="Cart Stores.html" class="active" id="cartLink">
       <img src="Delight icons/Cart.png" width="22" height="22" alt="Cart">
       <span>Cart</span>
     </a>
-    <a href="#" id="profileLink">
+    <a href="Profile Stores.html" id="profileLink">
       <img src="Delight icons/Profile.png" width="22" height="22" alt="Profile">
       <span>Profile</span>
     </a>
   </nav>
-  
-  <!-- 🔥 NAVIGATION FIX SCRIPT -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      const sellerPhone = urlParams.get("phone");
-      
-      if (sellerPhone) {
-        document.getElementById("homeLink").href = `Store.html?phone=${sellerPhone}`;
-        document.getElementById("categoriesLink").href = `Categories Stores.html?phone=${sellerPhone}`;
-        document.getElementById("cartLink").href = `Cart Stores.html?phone=${sellerPhone}`;
-        document.getElementById("profileLink").href = `Profile Stores.html?phone=${sellerPhone}`;
-      }
-    });
-  </script>
-  
+
 <script>
+
 let cart = JSON.parse(localStorage.getItem('cart')) || [];
 const cartContainer = document.getElementById('cartContainer');
 const totalPriceEl = document.getElementById('totalPrice');
@@ -88,7 +103,7 @@ function renderCart() {
 
   cart.forEach((item, index) => {
     const price = Number(item.price);
-    const qty = item.quantity;
+    const qty = Math.max(1, Number(item.quantity) || 1);
     const subTotal = price * qty;
 
     total += subTotal;
@@ -146,37 +161,49 @@ function updateCart() {
   renderCart();
 }
 
-// ✅ FIXED: sellerPhone ke saath bhejo
 function goToOrderPage() {
   localStorage.setItem("orderCartItems", JSON.stringify(cart));
-  
-  const urlParams = new URLSearchParams(window.location.search);
-  const sellerPhone = urlParams.get("phone");
-  
-  if (sellerPhone) {
-    window.location.href = `Stores Cart Orders.html?phone=${encodeURIComponent(sellerPhone)}`;
-  } else {
-    window.location.href = "Stores Cart Orders.html";
-  }
+  window.location.href = storeUrl("Stores Cart Orders.html");
 }
 
 function goHome() {
-  const urlParams = new URLSearchParams(window.location.search);
-  const sellerPhone = urlParams.get("phone");
-  if (sellerPhone) {
-    window.location.href = `Store.html?phone=${sellerPhone}`;
-  } else {
-    window.location.href = "index.html";
-  }
+  window.location.href = storeUrl("index.html");
 }
 
 renderCart();
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js');
+
+// ── THEME: Apply seller's selected theme ──
+if (typeof DelightTheme !== "undefined") {
+  DelightTheme.apply("03133196595");
 }
 </script>
+
+
+  <!-- META PIXEL: AddToCart + InitiateCheckout -->
+  <script>
+  document.addEventListener('DOMContentLoaded', function() {
+    fbq('track', 'AddToCart', {
+      content_type: 'product',
+      currency: 'PKR'
+    });
+
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('#buyBtn, .buy-all-btn, [onclick*="goToOrderPage"], [onclick*="checkout"]')) {
+        var totalEl = document.querySelector('#totalPrice, .total, [class*="total"]');
+        var total = 0;
+        if (totalEl) {
+          var t = totalEl.innerText.replace(/[^0-9.]/g, '');
+          total = parseFloat(t) || 0;
+        }
+        fbq('track', 'InitiateCheckout', {
+          content_type: 'product',
+          currency: 'PKR',
+          value: total
+        });
+      }
+    });
+  });
+  </script>
 
 </body>
 </html>

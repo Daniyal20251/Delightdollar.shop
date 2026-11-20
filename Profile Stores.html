@@ -2,33 +2,59 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="Profile.css">
-  <meta name="theme-color" content="#ff6b00">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DelightPK">
-<link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icon-192.png">
   <title>My Profile</title>
+
+  <script src="themeEngine.js"></script>
+  <script src="store-config.js"></script>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Delightpk">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="pwa.js" defer></script>
+
+
+  <!-- ===== META PIXEL (Facebook) ===== -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+
+  fbq('init', 'YOUR_PIXEL_ID');
+  fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- ===== END META PIXEL ===== -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#e9ebee">
+  <link rel="stylesheet" href="responsive.css">
 </head>
-<body>
+<body data-page="profile">
   <header>
-  <p>My Account</p>
-  <div class="bar">
-    <a href="#" id="HomeLink"><img src="Delight icons/Back.png" width="30" height="20" class="logo"></a>
-  </div>
+    <p>My Account</p>
+    <div class="bar">
+      <a href="index.html" id="HomeLink"><img src="Delight icons/Back.png" width="30" height="20" class="logo"></a>
+    </div>
   </header>
 
   <!-- Login / Signup Buttons -->
   <div id="authButtons">
-    <a href="#" id="loginBtn" class="btn1"><button>Login</button></a>
-    <a href="#" id="signupBtn" class="btn2"><button>Sign Up</button></a>
+    <a href="Stores Login.html" id="loginBtn" class="btn1"><button>Login</button></a>
+    <a href="Stores Signup.html" id="signupBtn" class="btn2"><button>Sign Up</button></a>
   </div>
 
   <!-- Welcome Text -->
-  <h2 id="welcomeText" style="display:none; color:#f38300; text-align:center;">Loading...</h2>
+  <h2 id="welcomeText" style="display:none;">Loading...</h2>
 
   <!-- Logout Button -->
   <div class="btn">
@@ -37,35 +63,19 @@
 
   <!-- My Orders -->
   <div id="myOrders" class="od" style="display:none;">
-    <a href="myorders.html" style="text-decoration:none; font-weight:bold; color:#ef6c00;">
+    <a href="myorders.html">
       🧾 My Orders
     </a>
   </div>
 
   <!-- Always Visible Links -->
   <div class="od"><a href="Help.html">❓ Help Center</a></div>
-  <div class="od"><a href="Settings.html" style="color:#ef6c00;">⚙ Settings</a></div>
-  <div class="od"><a href="privacy.html" style="color:#ef6c00;">🔒 Privacy Policy</a></div>
-  <div class="od"><a href="terms.html" style="color:#ef6c00;">📜 Terms & Conditions</a></div>
-  
-   <script>
-    // 🔥 GET STORE PHONE FROM URL
-    const urlParams = new URLSearchParams(window.location.search);
-    const sellerPhone = urlParams.get("phone");
-
-    document.addEventListener("DOMContentLoaded", () => {
-      if (sellerPhone) {
-        // Back button
-        document.getElementById("HomeLink").href = `Store.html?phone=${sellerPhone}`;
-        // Login button
-        document.getElementById("loginBtn").href = `Stores Login.html?phone=${sellerPhone}`;
-        // Signup button
-        document.getElementById("signupBtn").href = `Stores Signup.html?phone=${sellerPhone}`;
-      }
-    });
-  </script>
+  <div class="od"><a href="Settings.html">⚙ Settings</a></div>
+  <div class="od"><a href="privacy.html">🔒 Privacy Policy</a></div>
+  <div class="od"><a href="terms.html">📜 Terms & Conditions</a></div>
 
   <script>
+
     const customer = JSON.parse(localStorage.getItem("customer"));
     const name = customer ? customer.name : null;
 
@@ -81,12 +91,12 @@
       localStorage.removeItem("customer");
       window.location.reload();
     }
+
+    // ── THEME: Apply seller's selected theme ──
+    if (typeof DelightTheme !== "undefined") {
+      DelightTheme.apply("03133196595");
+    }
   </script>
-  <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js');
-}
-</script>
 
 </body>
 </html>

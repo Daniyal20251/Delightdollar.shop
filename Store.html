@@ -2,98 +2,82 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="themeEngine.js"></script>
+  <script src="store-config.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Delightpk">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script src="pwa.js" defer></script>
+
   <title>Store - Delightpk</title>
-  <meta name="theme-color" content="#ff6b00">
+  <meta name="description" content="Shop from this store on Delightpk - online shopping in Pakistan.">
+  <meta name="keywords" content="Delightpk, online shopping Pakistan, fashion store, watches, toys, kitchen accessories, beauty products, lifestyle products, women fashion, online store Pakistan">
+  <meta name="author" content="Delightpk">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/png" href="Delightpk.png">
+  <meta name="theme-color" content="#e9ebee">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="Home.css">
+  <link rel="stylesheet" href="Store.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <meta name="theme-color" content="#ff6b00">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="DelightPK">
-<link rel="manifest" href="/manifest.json">
-<link rel="apple-touch-icon" href="/icon-192.png">
-</head>
- <style>
-    /* ── Store Header Override ── */
-    .store-header-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 0;
-    }
-    .store-logo-wrap {
-      width: 42px; height: 42px;
-      border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.7);
-      overflow: hidden;
-      flex-shrink: 0;
-      background: white;
-    }
-    .store-logo-wrap img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-    }
-    #sellerName {
-      font-family: 'Poppins', sans-serif;
-      font-size: 16px;
-      font-weight: 800;
-      color: white;
-      margin: 0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 160px;
-      text-shadow: 0 1px 4px rgba(0,0,0,0.2);
-    }
 
-    /* ── Products Section Header ── */
-    .products-section-header {
-      padding: 14px 14px 6px;
-      display: flex; align-items: center;
-    }
-    .products-section-header .section-title {
-      font-family: 'Poppins', sans-serif;
-      font-size: 15px; font-weight: 800;
-      display: flex; align-items: center; gap: 6px;
-      color: #1a1a2e;
-    }
-  </style>
-<body>
+  <!-- ===== META PIXEL (Facebook) ===== -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window,document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+
+  // Initialize Pixel
+  fbq('init', 'YOUR_PIXEL_ID');
+
+  // PageView - every page
+  fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- ===== END META PIXEL ===== -->
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body data-page="home">
 
   <!-- ===== HEADER ===== -->
-  <header class="main-header">
-    <div class="store-header-info">
-      <div class="store-logo-wrap">
-        <img id="sellerLogo" src="Delight icons/store.png" alt="Store Logo">
+  <header>
+    <div class="header-left">
+      <div class="logo1">
+        <img id="sellerLogo" src="Delight icons/Delightpk.png" width="40" height="40" alt="Seller Logo">
       </div>
-      <div class="store-name-wrap">
-        <h1 id="sellerName">Loading...</h1>
-      </div>
+      <h1 id="sellerName"></h1>
     </div>
-    <div class="header-right">
-      <div class="search-wrap">
-        <div class="search-input-box">
-          <i class="fas fa-search search-icon"></i>
-          <input type="text" id="searchInput" class="search-input" placeholder="Search products...">
-          <button class="search-clear-btn" id="searchClearBtn" style="display:none;">
-            <i class="fas fa-times"></i>
-          </button>
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-input-box" style="position:relative;">
+        <button class="search-back-btn" id="searchBackBtn"><i class="fas fa-arrow-left"></i></button>
+        <i class="fas fa-search search-icon"></i>
+        <div style="position:relative; flex:1; display:flex; align-items:center;">
+          <input type="text" id="searchInput" class="search" placeholder="" autocomplete="off">
+          <span class="search-placeholder-anim" id="searchPlaceholderAnim"></span>
         </div>
+        <button class="search-clear-btn" id="searchClearBtn"><i class="fas fa-times"></i></button>
       </div>
     </div>
   </header>
 
   <!-- ===== SEARCH SUGGESTIONS DROPDOWN ===== -->
-  <div id="suggestionsDropdown" class="suggestions-dropdown" style="display:none;"></div>
+  <div id="suggestionsDropdown" class="suggestions-dropdown"></div>
 
-  <!-- ===== SEARCH PANEL ===== -->
+  <!-- ===== SEARCH PANEL (Recent + Popular) ===== -->
   <div id="searchPanel" class="search-panel">
     <div class="panel-header">
       <span class="recent-title"><i class="fas fa-history"></i> Recent Searches</span>
@@ -103,35 +87,17 @@
     <div class="popular-section">
       <p class="popular-label"><i class="fas fa-fire"></i> Popular</p>
       <div class="popular-chips">
+        <span onclick="fillAndSearch('Tripod')">Tripod Stand</span>
+        <span onclick="fillAndSearch('Wall Clock')">Wall Clock</span>
+        <span onclick="fillAndSearch('Gripper')">Gripper</span>
         <span onclick="fillAndSearch('Smart Watch')">Smart Watch</span>
         <span onclick="fillAndSearch('Earbuds')">Earbuds</span>
-        <span onclick="fillAndSearch('Tripod')">Tripod</span>
         <span onclick="fillAndSearch('Power Bank')">Power Bank</span>
       </div>
     </div>
   </div>
 
   <div style="height: 64px;"></div>
-
-  <!-- ===== BOTTOM NAV ===== -->
-  <nav class="bar">
-    <a href="#" id="homeLink" class="active">
-      <img src="Delight icons/Home.png" width="22" height="22" alt="Home">
-      <span>Home</span>
-    </a>
-    <a href="#" id="categoriesLink">
-      <img src="Delight icons/Categories.png" width="22" height="22" alt="Categories">
-      <span>Categories</span>
-    </a>
-    <a href="#" id="cartLink">
-      <img src="Delight icons/Cart.png" width="22" height="22" alt="Cart">
-      <span>Cart</span>
-    </a>
-    <a href="#" id="profileLink">
-      <img src="Delight icons/Profile.png" width="22" height="22" alt="Profile">
-      <span>Profile</span>
-    </a>
-  </nav>
 
   <!-- ===== ADS SKELETON ===== -->
   <div id="adsSkeleton" class="ads-skeleton">
@@ -144,6 +110,32 @@
     <div class="swiper-pagination"></div>
   </div>
 
+  <!-- ===== FLASH SALE SECTION ===== -->
+  <section class="section-block" id="flashSaleBox" aria-label="Flash Sale" style="display:none;">
+    <div class="section-header">
+      <div class="section-title flash-title">
+        <span class="fire-icon">
+          <span class="fire-glow"></span>
+          <span class="fire-spark fire-spark-1"></span>
+          <span class="fire-spark fire-spark-2"></span>
+          <span class="fire-spark fire-spark-3"></span>
+        </span>
+        <span class="flash-text">Flash Sale</span>
+        <span class="live-badge">LIVE</span>
+      </div>
+      <a class="see-all-btn" href="#">See All</a>
+    </div>
+    <div id="flashSaleContainer" class="flash-sale-grid" role="list" aria-label="Flash Sale Products"></div>
+  </section>
+
+  <!-- ===== ALL PRODUCTS HEADER ===== -->
+  <div class="products-section-header" id="allProductsHeader" style="display:none;">
+    <div class="section-title">
+      <span class="bag-anim">🛍️</span>
+      <span><span class="all-word">All</span> Products</span>
+    </div>
+  </div>
+
   <!-- ===== PRODUCTS SKELETON ===== -->
   <div id="skeletonContainer" class="skeleton-container">
     <div class="skeleton-card"><div class="skeleton-img shimmer"></div><div class="skeleton-title shimmer"></div><div class="skeleton-price shimmer"></div></div>
@@ -154,33 +146,87 @@
     <div class="skeleton-card"><div class="skeleton-img shimmer"></div><div class="skeleton-title shimmer"></div><div class="skeleton-price shimmer"></div></div>
   </div>
 
-  <!-- ===== PRODUCTS SECTION HEADER ===== -->
-  <div class="products-section-header" id="productsHeader" style="display:none;">
- <div class="section-title"><span>🛍️</span> All Products</div>
-  </div>
-
-  <!-- ===== PRODUCT GRID ===== -->
+  <!-- ===== PRODUCT GRID — First 6 (3 rows × 2 cols) ===== -->
   <div id="itemContainer" class="container" style="display:none;"></div>
 
-  <!-- ===== NAV LINKS FIX ===== -->
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const phone = new URLSearchParams(window.location.search).get("phone");
-      if (phone) {
-        document.getElementById("homeLink").href = `Store.html?phone=${phone}`;
-        document.getElementById("categoriesLink").href = `Categories Stores.html?phone=${phone}`;
-        document.getElementById("cartLink").href = `Cart Stores.html?phone=${phone}`;
-        document.getElementById("profileLink").href = `Profile Stores.html?phone=${phone}`;
-      }
-    });
-  </script>
+  <!-- ===== RECENTLY VIEWED SECTION — after 6 cards ===== -->
+  <div class="rv-section-block" id="recentlyViewedBox" style="display:none;">
+    <span class="rv-sticker rv-sticker-1">✨</span>
+    <span class="rv-sticker rv-sticker-2">⭐</span>
+    <span class="rv-sticker rv-sticker-3">💫</span>
+    <div class="rv-section-header">
+      <div class="rv-title">
+        <span class="rv-eye-icon">👀</span>
+        <span class="rv-title-text">Recently Viewed</span>
+        <span class="rv-count-badge" id="rvCountBadge"></span>
+      </div>
+      <button class="rv-clear-btn" id="rvClearBtn" title="Clear history">
+        <i class="fas fa-trash-alt"></i>
+      </button>
+    </div>
+    <div id="recentlyViewedContainer" class="rv-scroll-grid"></div>
+  </div>
+
+  <!-- ===== REMAINING PRODUCTS ===== -->
+  <div id="itemContainerRest" class="container" style="display:none;"></div>
+
+  <!-- ===== WHATSAPP FLOATING BUTTON ===== -->
+  <a href="https://wa.me/923133196595?text=Hi%20Delightpk!%20I%20found%20you%20on%20your%20store%20%F0%9F%9B%8D%EF%B8%8F%20I%20want%20to%20know%20more%20about%20your%20products."
+     class="wa-float-btn" id="waFloatBtn" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <div class="wa-icon-wrap">
+      <svg class="wa-svg" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16.004 2C8.28 2 2 8.28 2 16.004c0 2.478.664 4.8 1.82 6.812L2 30l7.394-1.788A13.93 13.93 0 0 0 16.004 30C23.72 30 30 23.72 30 16.004 30 8.28 23.72 2 16.004 2zm0 25.5a11.44 11.44 0 0 1-5.822-1.593l-.416-.248-4.39 1.062 1.094-4.27-.272-.438A11.452 11.452 0 0 1 4.5 16.004C4.5 9.657 9.657 4.5 16.004 4.5S27.5 9.657 27.5 16.004 22.35 27.5 16.004 27.5zm6.294-8.566c-.344-.172-2.036-1.005-2.352-1.12-.316-.115-.546-.172-.776.172-.23.344-.89 1.12-1.09 1.35-.2.23-.4.258-.744.086-.344-.172-1.452-.535-2.766-1.707-1.022-.912-1.712-2.037-1.912-2.38-.2-.344-.021-.53.15-.7.155-.154.344-.4.516-.6.172-.2.23-.344.344-.574.115-.23.058-.43-.029-.6-.086-.172-.776-1.87-1.064-2.56-.28-.672-.563-.58-.776-.59-.2-.01-.43-.012-.66-.012s-.6.086-.916.43c-.316.344-1.204 1.177-1.204 2.87 0 1.694 1.232 3.33 1.404 3.56.172.23 2.428 3.71 5.88 5.205.822.355 1.464.567 1.964.726.824.264 1.574.226 2.167.137.66-.1 2.036-.832 2.323-1.636.287-.804.287-1.493.2-1.637-.085-.143-.315-.23-.658-.4z" fill="white"/>
+      </svg>
+    </div>
+    <span class="wa-tooltip">Chat with us!</span>
+    <span class="wa-pulse-ring"></span>
+    <span class="wa-pulse-ring wa-pulse-ring-2"></span>
+  </a>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <nav class="bar">
+    <a href="index.html" id="homeLink" class="active">
+      <img src="Delight icons/Home.png" width="22" height="22" alt="Home">
+      <span>Home</span>
+    </a>
+    <a href="Categories Stores.html" id="categoriesLink">
+      <img src="Delight icons/Categories.png" width="22" height="22" alt="Categories">
+      <span>Categories</span>
+    </a>
+    <a href="Cart Stores.html" id="cartLink">
+      <img src="Delight icons/Cart.png" width="22" height="22" alt="Cart">
+      <span>Cart</span>
+    </a>
+    <a href="Profile Stores.html" id="profileLink">
+      <img src="Delight icons/Profile.png" width="22" height="22" alt="Profile">
+      <span>Profile</span>
+    </a>
+  </nav>
+
 
   <script src="Store.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- META PIXEL: ViewContent - Homepage -->
   <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js');
-}
-</script>
+  fbq('track', 'ViewContent', {
+    content_name: 'Store Page',
+    content_category: 'Home',
+    content_type: 'product_group'
+  });
+
+  // WhatsApp button click tracking
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href*="wa.me"], a[href*="whatsapp"]');
+    if (link) {
+      fbq('track', 'Contact', {
+        content_name: 'WhatsApp Click',
+        content_category: 'Homepage'
+      });
+    }
+  });
+  </script>
+
+
 </body>
 </html>

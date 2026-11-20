@@ -1,27 +1,89 @@
 document.addEventListener("DOMContentLoaded", async () => {
 
-  // ─── Elements ─────────────────────────────────────────────────
-  const container            = document.getElementById("itemContainer");
-  const skeletonContainer    = document.getElementById("skeletonContainer");
-  const flashSaleContainer   = document.getElementById("flashSaleContainer");
-  const flashSaleBox         = document.getElementById("flashSaleBox");
-  const recentlyViewedBox    = document.getElementById("recentlyViewedBox");
+  // ─── Elements ──────────────────────────────────────────────────
+  const container               = document.getElementById("itemContainer");
+  const containerRest           = document.getElementById("itemContainerRest");
+  const skeletonContainer       = document.getElementById("skeletonContainer");
+  const flashSaleContainer      = document.getElementById("flashSaleContainer");
+  const flashSaleBox            = document.getElementById("flashSaleBox");
+  const recentlyViewedBox       = document.getElementById("recentlyViewedBox");
   const recentlyViewedContainer = document.getElementById("recentlyViewedContainer");
-  const searchInput          = document.getElementById("searchInput");
-  const searchPanel          = document.getElementById("searchPanel");
-  const recentSearchesList   = document.getElementById("recentSearches");
-  const clearHistoryBtn      = document.getElementById("clearHistoryBtn");
-  const swiperWrapper        = document.getElementById("swiperWrapper");
-  const adSlider             = document.getElementById("adSlider");
-  const adsSkeleton          = document.getElementById("adsSkeleton");
-  const suggestionsDropdown  = document.getElementById("suggestionsDropdown");
-  const searchClearBtn       = document.getElementById("searchClearBtn");
-  const allProductsHeader    = document.getElementById("allProductsHeader");
+  const searchInput             = document.getElementById("searchInput");
+  const searchPanel             = document.getElementById("searchPanel");
+  const recentSearchesList      = document.getElementById("recentSearches");
+  const clearHistoryBtn         = document.getElementById("clearHistoryBtn");
+  const swiperWrapper           = document.getElementById("swiperWrapper");
+  const adSlider                = document.getElementById("adSlider");
+  const adsSkeleton             = document.getElementById("adsSkeleton");
+  const suggestionsDropdown     = document.getElementById("suggestionsDropdown");
+  const searchClearBtn          = document.getElementById("searchClearBtn");
+  const allProductsHeader       = document.getElementById("allProductsHeader");
+  const sellerNameEl            = document.getElementById("sellerName");
+  const sellerLogoEl            = document.getElementById("sellerLogo");
 
-  let backendItems  = [];
+  let allProducts   = [];
   let swiperInstance = null;
 
-  // ─── Helpers ──────────────────────────────────────────────────
+  // ─── Config ────────────────────────────────────────────────────
+  const API_BASE = "https://delight-backend--araindaniyalo2.replit.app";
+
+  const STORE_CONFIG = {
+    phone: null,                      // marketplace: sab sellers ke products
+    name: "Delightpk",
+    logo: "Delight icons/Delightpk.png"
+  };
+
+  // ── THEME: Seller ka selected theme apply karo ──────────────────
+  if (typeof DelightTheme !== "undefined") {
+    DelightTheme.apply("03133196595");
+  }
+  // ────────────────────────────────────────────────────────────────
+
+  const AD_NAMES = [
+    "Delight.pk",
+    "Delight.pk1",
+    "Delight.pk2",
+    "Delight.pk3",
+    "Delight.pk4",
+    "Delight.pk5",
+    "Delight.pk6",
+    "Delight.pk7"
+  ];
+
+  // ─── Image loading progress (card me image puri aane tak sirf progress) ───
+  function wireImageLoading(root) {
+    if (!root) return;
+    root.querySelectorAll("img[data-load-wrap]").forEach(img => {
+      const wrap = img.parentElement;
+      if (!wrap) return;
+      img.removeAttribute("data-load-wrap");
+      wrap.classList.add("img-wrap-loading");
+      if (!wrap.querySelector(".img-progress")) {
+        const bar = document.createElement("span");
+        bar.className = "img-progress";
+        bar.setAttribute("aria-hidden", "true");
+        bar.innerHTML = "<i></i>";
+        wrap.insertBefore(bar, img);
+      }
+      const done = () => {
+        wrap.classList.remove("img-wrap-loading");
+        wrap.classList.add("img-wrap-ready");
+        const bar = wrap.querySelector(".img-progress");
+        if (bar) bar.remove();
+      };
+      const failed = () => {
+        img.src = "Delight icons/not-found.png";
+        done();
+      };
+      img.addEventListener("load", done, { once: true });
+      img.addEventListener("error", failed, { once: true });
+      if (img.complete) {
+        if (img.naturalWidth > 0) done(); else if (img.getAttribute("src")) failed();
+      }
+    });
+  }
+
+  // ─── Helpers ───────────────────────────────────────────────────
   function shuffleArray(arr) {
     for (let i = arr.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -38,7 +100,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function hideProductsSkeleton() {
     if (skeletonContainer) skeletonContainer.style.display = "none";
-    if (container) { container.style.display = "grid"; }
+    if (container) container.style.display = "grid";
+    if (containerRest) containerRest.style.display = "grid";
     if (allProductsHeader) allProductsHeader.style.display = "flex";
   }
 
@@ -53,13 +116,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   async function incrementView(productId) {
     try {
-      await fetch(`https://delight-backend--araindaniyalo2.replit.app/products/${productId}/view`, { method: "POST" });
+      await fetch(`${API_BASE}/products/${productId}/view`, { method: "POST" });
     } catch (e) {}
   }
 
-  // ─── RECENTLY VIEWED ──────────────────────────────────────────
+  // ─── RECENTLY VIEWED ───────────────────────────────────────────
   function getRecentlyViewed() {
-    try { return JSON.parse(localStorage.getItem("recentlyViewed") || "[]"); }
+    try { return JSON.parse(localStorage.getItem("recentlyViewed_store") || "[]"); }
     catch { return []; }
   }
 
@@ -68,10 +131,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     list = list.filter(p => p.id !== product.id);
     list.unshift(product);
     if (list.length > 20) list = list.slice(0, 20);
-    localStorage.setItem("recentlyViewed", JSON.stringify(list));
+    localStorage.setItem("recentlyViewed_store", JSON.stringify(list));
   }
 
-  // ─── RENDER RECENTLY VIEWED (new dark design) ─────────────────
   function renderRecentlyViewed() {
     if (!recentlyViewedContainer || !recentlyViewedBox) return;
     const list = getRecentlyViewed();
@@ -79,121 +141,63 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     recentlyViewedBox.style.display = "block";
 
-    // count badge
-    const badge = document.getElementById("rvBadge");
-    if (badge) { badge.textContent = list.length; badge.classList.add("show"); }
+    // Update count badge
+    const countBadge = document.getElementById("rvCountBadge");
+    if (countBadge) {
+      countBadge.textContent = list.length;
+      countBadge.classList.add("show");
+    }
 
-    recentlyViewedContainer.innerHTML = list.map((p, i) => {
-      const base  = parseInt((p.price||"0").toString().replace(/[^\d]/g,"")) || 0;
-      const disc  = parseInt((p.discount||"0").toString().replace(/[^\d]/g,"")) || 0;
-      const final = p.finalPrice || (base - disc);
-      const img   = p.images?.[0] || p.image || 'https://via.placeholder.com/150';
+    recentlyViewedContainer.innerHTML = list.map((product, i) => {
+      const basePrice  = parseInt((product.price || "0").toString().replace(/[^\d]/g, "")) || 0;
+      const discount   = parseInt((product.discount || "0").toString().replace(/[^\d]/g, "")) || 0;
+      const finalPrice = product.finalPrice || (basePrice - discount);
+      const img = product.images?.[0] || product.image || 'https://via.placeholder.com/150';
       return `
-        <div class="rv-card" style="animation-delay:${i*55}ms">
-          <div class="rv-dot"></div>
-          <img src="${img}" alt="${p.title||''}" loading="lazy">
+        <div class="rv-card-new" style="animation-delay:${i * 60}ms">
+          <div class="rv-viewed-dot"></div>
+          <img src="${img}" alt="${product.title || ''}" loading="lazy">
           <div class="rv-card-body">
-            <div class="rv-card-title">${p.title||''}</div>
+            <div class="rv-card-title">${product.title || ''}</div>
             <div>
-              <span class="rv-card-price">Rs. ${final}</span>
-              ${base && disc > 0 ? `<span class="rv-card-old">Rs. ${base}</span>` : ''}
+              <span class="rv-price">Rs. ${finalPrice}</span>
+              ${basePrice && discount > 0 ? `<span class="rv-old-price">Rs. ${basePrice}</span>` : ''}
             </div>
           </div>
         </div>`;
     }).join('');
 
-    recentlyViewedContainer.querySelectorAll('.rv-card').forEach((card, i) => {
+    // Safe click events
+    recentlyViewedContainer.querySelectorAll('.rv-card-new').forEach((card, idx) => {
       card.addEventListener('click', () => {
-        const p = list[i];
-        if (!p) return;
-        addToRecentlyViewed(p);
-        localStorage.setItem("selectedItem", JSON.stringify(p));
+        const product = list[idx];
+        if (!product) return;
+        addToRecentlyViewed(product);
+        localStorage.setItem("selectedItem", JSON.stringify(product));
         window.location.href = "itemDetails.html";
       });
     });
 
-    // clear button
+    // Clear button
     const rvClearBtn = document.getElementById("rvClearBtn");
     if (rvClearBtn) {
       rvClearBtn.onclick = () => {
-        localStorage.removeItem("recentlyViewed");
+        localStorage.removeItem("recentlyViewed_store");
         recentlyViewedBox.style.display = "none";
       };
     }
   }
 
-  // ─── RENDER ITEMS ─────────────────────────────────────────────
-  // Layout: first 6 → recently viewed → rest
-  const containerRest = document.getElementById("itemContainerRest");
-
-  function makeCard(item, index) {
-    const basePrice  = parseInt(item.price?.toString().replace(/[^\d]/g, "")) || 0;
-    const discount   = parseInt(item.discount?.toString().replace(/[^\d]/g, "")) || 0;
-    const finalPrice = basePrice - discount;
-    const card = document.createElement("div");
-    card.className = "item-card";
-    card.style.animationDelay = `${(index % 10) * 40}ms`;
-    card.innerHTML = `
-      <div class="card-img-wrap">
-        <img src="${item.images?.[0] || item.image || 'https://via.placeholder.com/150'}" alt="${item.title}" loading="lazy">
-      </div>
-      <div class="card-body">
-        <h3>${item.title}</h3>
-        <p class="price-wrapper">
-          <span class="new-price"><span class="rs">Rs.</span><strong>${finalPrice}</strong></span>
-          ${discount > 0 ? `<span class="old-price-inline">Rs. ${basePrice}</span>` : ''}
-        </p>
-      </div>`;
-    card.addEventListener("click", () => {
-      incrementView(item.id);
-      const productData = { ...item, finalPrice, originalPrice: basePrice };
-      addToRecentlyViewed(productData);
-      localStorage.setItem("selectedItem", JSON.stringify(productData));
+  window.openProduct = function(jsonStr) {
+    try {
+      const product = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
+      addToRecentlyViewed(product);
+      localStorage.setItem("selectedItem", JSON.stringify(product));
       window.location.href = "itemDetails.html";
-    });
-    return card;
-  }
+    } catch(e) { console.error(e); }
+  };
 
-  function renderItems(itemsToRender, hideExtras = false) {
-    if (adSlider) adSlider.style.display = hideExtras ? "none" : "block";
-    if (flashSaleBox) flashSaleBox.style.display = hideExtras ? "none" : "block";
-    if (allProductsHeader) allProductsHeader.style.display = hideExtras ? "none" : "flex";
-    if (hideExtras && recentlyViewedBox) recentlyViewedBox.style.display = "none";
-
-    hideProductsSkeleton();
-    container.innerHTML = "";
-    container.style.display = "grid";
-    if (containerRest) { containerRest.innerHTML = ""; containerRest.style.display = "grid"; }
-
-    if (!itemsToRender.length) {
-      const searchTerm = searchInput ? searchInput.value.trim() : '';
-      const suggestions = searchTerm ? getSuggestions(searchTerm) : [];
-      container.innerHTML = `
-        <div class="not-found">
-          <img src="Delight icons/not-found.png" alt="No Results">
-          <h3>Oops! Item Not Found</h3>
-          <p>Try searching with a different keyword.</p>
-          ${suggestions.length ? `<div class="try-tags">${suggestions.map(s => `<span class="try-tag" onclick="fillAndSearch('${s}')">${s}</span>`).join('')}</div>` : ''}
-        </div>`;
-      return;
-    }
-
-    // First 6 → container
-    itemsToRender.slice(0, 6).forEach((item, i) => container.appendChild(makeCard(item, i)));
-
-    // Recently viewed between first 6 and rest
-    if (!hideExtras) renderRecentlyViewed();
-
-    // Rest → containerRest
-    if (containerRest) {
-      itemsToRender.slice(6).forEach((item, i) => containerRest.appendChild(makeCard(item, i + 6)));
-    }
-
-    setupScrollReveal();
-  }
-
-  // Expose for back button in search
-  window.renderItemsGlobal = () => renderItems(backendItems);
+  // ─── SEARCH ENGINE ─────────────────────────────────────────────
   const CATEGORY_MAP = {
     "Men Fashion": ["T-Shirts","Jeans","Shoes","Watches","Caps"],
     "Women Fashion": ["Dresses","Handbags","Jewelry Sets","Sandals","Makeup Kits"],
@@ -311,15 +315,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     return res.slice(0, 5);
   }
 
-  // ─── LIVE AUTOCOMPLETE SUGGESTIONS ───────────────────────────
+  // ─── LIVE AUTOCOMPLETE ─────────────────────────────────────────
   function buildSuggestions(query) {
     if (!query || query.length < 1) return [];
     const q = query.toLowerCase().trim();
     const results = [];
     const seen = new Set();
 
-    // Match from product titles (top-priority)
-    backendItems.forEach(p => {
+    allProducts.forEach(p => {
       const title = (p.title || '').toLowerCase();
       if (title.includes(q) && !seen.has(title)) {
         seen.add(title);
@@ -327,7 +330,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     });
 
-    // Match from categories/subcategories
     Object.entries(CATEGORY_MAP).forEach(([cat, subs]) => {
       if (cat.toLowerCase().includes(q) && !seen.has(cat.toLowerCase())) {
         seen.add(cat.toLowerCase());
@@ -354,10 +356,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   function showSuggestions(query) {
     if (!suggestionsDropdown) return;
     const items = buildSuggestions(query);
-    if (!items.length || !query) {
-      suggestionsDropdown.style.display = 'none';
-      return;
-    }
+    if (!items.length) { suggestionsDropdown.style.display = 'none'; return; }
     suggestionsDropdown.innerHTML = items.map(item => `
       <div class="suggestion-item" onclick="fillAndSearch('${item.text.replace(/'/g, "\\'")}')">
         <i class="sug-icon fas ${item.type === 'product' ? 'fa-box' : item.type === 'category' ? 'fa-th-large' : 'fa-tag'}"></i>
@@ -372,12 +371,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (suggestionsDropdown) suggestionsDropdown.style.display = 'none';
   }
 
-  // ─── SEARCH PANEL ─────────────────────────────────────────────
+  // ─── SEARCH PANEL ──────────────────────────────────────────────
   function renderRecentSearches() {
     if (!recentSearchesList) return;
-    const recent = JSON.parse(localStorage.getItem("recentSearches") || "[]");
+    const recent = JSON.parse(localStorage.getItem("recentSearches_store") || "[]");
     recentSearchesList.innerHTML = recent.length
-      ? recent.map(t => `<li onclick="fillAndSearch('${t.replace(/'/g,"\\'")}')">${t}</li>`).join('')
+      ? recent.map(t => `<li onclick="fillAndSearch('${t.replace(/'/g,"\\'")}')"> ${t}</li>`).join('')
       : '<li style="color:#bbb;font-size:13px;">No recent searches</li>';
   }
 
@@ -392,14 +391,94 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
-  window.fillAndSearch = function(item) {
-    if (searchInput) searchInput.value = item;
+  window.fillAndSearch = function(term) {
+    if (searchInput) searchInput.value = term;
     hideSuggestions();
     toggleSearchPanel(false);
     searchItems();
   };
 
-  // ─── SCROLL REVEAL ────────────────────────────────────────────
+  // ─── RENDER ITEMS ──────────────────────────────────────────────
+  // Layout: First 6 cards → Recently Viewed → Rest of products
+  function renderItems(itemsToRender, hideExtras = false) {
+    if (adSlider) adSlider.style.display = hideExtras ? "none" : "block";
+    if (adsSkeleton) adsSkeleton.style.display = "none";
+    if (flashSaleBox) flashSaleBox.style.display = hideExtras ? "none" : (flashSaleBox.dataset.hasItems === "1" ? "block" : "none");
+    if (allProductsHeader) allProductsHeader.style.display = hideExtras ? "none" : "flex";
+
+    hideProductsSkeleton();
+    if (container) { container.innerHTML = ""; container.style.display = "grid"; }
+    if (containerRest) { containerRest.innerHTML = ""; containerRest.style.display = "grid"; }
+
+    // Hide recently viewed during search
+    if (hideExtras && recentlyViewedBox) {
+      recentlyViewedBox.style.display = "none";
+    }
+
+    if (!itemsToRender.length) {
+      const searchTerm = searchInput ? searchInput.value.trim() : '';
+      const suggestions = searchTerm ? getSuggestions(searchTerm) : [];
+      if (container) container.innerHTML = `
+        <div class="not-found">
+          <img src="Delight icons/not-found.png" alt="No Results">
+          <h3>Oops! Item Not Found</h3>
+          <p>Try searching with a different keyword.</p>
+          ${suggestions.length ? `<div class="try-tags">${suggestions.map(s => `<span class="try-tag" onclick="fillAndSearch('${s}')">${s}</span>`).join('')}</div>` : ''}
+        </div>`;
+      return;
+    }
+
+    function makeCard(item, index) {
+      const basePrice  = parseInt(item.price?.toString().replace(/[^\d]/g, "")) || 0;
+      const discount   = parseInt(item.discount?.toString().replace(/[^\d]/g, "")) || 0;
+      const finalPrice = basePrice - discount;
+      const card = document.createElement("div");
+      card.className = "item-card";
+      card.style.animationDelay = `${(index % 10) * 45}ms`;
+      card.innerHTML = `
+        <div class="card-img-wrap">
+          <img src="${item.images?.[0] || item.image || 'https://via.placeholder.com/150'}" alt="${escAttr(item.title)}" loading="lazy" data-load-wrap>
+        </div>
+        <div class="card-body">
+          <h3>${item.title}</h3>
+          <p class="price-wrapper">
+            <span class="new-price"><span class="rs">Rs.</span><strong>${finalPrice}</strong></span>
+            ${discount > 0 ? `<span class="old-price-inline">Rs. ${basePrice}</span>` : ''}
+          </p>
+        </div>`;
+      card.addEventListener("click", () => {
+        incrementView(item.id);
+        const productData = { ...item, finalPrice, originalPrice: basePrice };
+        addToRecentlyViewed(productData);
+        localStorage.setItem("selectedItem", JSON.stringify(productData));
+        window.location.href = "itemDetails.html";
+      });
+      wireImageLoading(card);
+      return card;
+    }
+
+    // First 6 cards → main container (3 rows × 2 cols)
+    const first6 = itemsToRender.slice(0, 6);
+    const rest    = itemsToRender.slice(6);
+
+    first6.forEach((item, i) => {
+      if (container) container.appendChild(makeCard(item, i));
+    });
+
+    // Show Recently Viewed in between (only on main listing, not search)
+    if (!hideExtras) {
+      renderRecentlyViewed();
+    }
+
+    // Remaining products below recently viewed
+    rest.forEach((item, i) => {
+      if (containerRest) containerRest.appendChild(makeCard(item, i + 6));
+    });
+
+    setupScrollReveal();
+  }
+
+  // ─── SCROLL REVEAL ─────────────────────────────────────────────
   function setupScrollReveal() {
     const cards = document.querySelectorAll('.item-card');
     if (!('IntersectionObserver' in window)) {
@@ -417,18 +496,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     cards.forEach(c => observer.observe(c));
   }
 
-  // ─── SEARCH ───────────────────────────────────────────────────
+  // ─── SEARCH ────────────────────────────────────────────────────
   window.searchItems = function() {
     const term = searchInput ? searchInput.value.trim() : '';
-    if (!term) { renderItems(backendItems); return; }
+    if (!term) { renderItems(allProducts); return; }
 
     const rawTerms = term.toLowerCase().trim().split(/\s+/).filter(t => t.length > 1);
-    if (!rawTerms.length) { renderItems(backendItems); return; }
+    if (!rawTerms.length) { renderItems(allProducts); return; }
 
     const searchVariations = rawTerms.map(t => getWordVariations(t));
     const relatedCategories = rawTerms.flatMap(t => findRelatedCategories(t));
 
-    const scored = backendItems.map(item => {
+    const scored = allProducts.map(item => {
       let score = calculateRelevance(item, rawTerms, searchVariations);
       relatedCategories.forEach(rel => {
         const rl = rel.toLowerCase();
@@ -440,28 +519,112 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
 
     let matched = scored.filter(x => x.score > 0).sort((a, b) => b.score - a.score).map(x => x.item);
-    if (!matched.length) matched = fuzzySearch(backendItems, rawTerms);
+    if (!matched.length) matched = fuzzySearch(allProducts, rawTerms);
 
     renderItems(matched, true);
 
-    // Save to recent
-    let recent = JSON.parse(localStorage.getItem("recentSearches") || "[]");
+    let recent = JSON.parse(localStorage.getItem("recentSearches_store") || "[]");
     const tl = term.toLowerCase().trim();
     if (!recent.includes(tl)) {
       recent.unshift(tl); if (recent.length > 10) recent.pop();
-      localStorage.setItem("recentSearches", JSON.stringify(recent));
+      localStorage.setItem("recentSearches_store", JSON.stringify(recent));
     }
     hideSuggestions();
     toggleSearchPanel(false);
   };
 
-  // ─── SEARCH INPUT EVENTS ──────────────────────────────────────
+  // ─── ANIMATED PLACEHOLDER (Daraz style) ───────────────────────
+  const placeholderEl = document.getElementById("searchPlaceholderAnim");
+  const header        = document.querySelector("header");
+  const searchBackBtn = document.getElementById("searchBackBtn");
+
+  const PLACEHOLDER_TEXTS = [
+    "Search products...",
+    "Smart Watches ⌚",
+    "Earbuds & Headphones 🎧",
+    "Fashion & Dresses 👗",
+    "Home Gadgets 🏠",
+    "Power Banks 🔋",
+    "Tripod Stands 📷",
+    "Jewelry & Rings 💍"
+  ];
+
+  let phIndex = 0;
+  let phTimer = null;
+  let phActive = true; // show animated placeholder when input empty & not focused
+
+  function typePlaceholder(text, cb) {
+    if (!placeholderEl) return;
+    let i = 0;
+    placeholderEl.textContent = "";
+    placeholderEl.style.opacity = "1";
+    const interval = setInterval(() => {
+      if (!phActive) { clearInterval(interval); return; }
+      placeholderEl.textContent = text.slice(0, ++i);
+      if (i >= text.length) {
+        clearInterval(interval);
+        setTimeout(() => {
+          // Fade out
+          placeholderEl.style.transition = "opacity 0.3s ease";
+          placeholderEl.style.opacity = "0";
+          setTimeout(() => { if (cb) cb(); }, 350);
+        }, 1800);
+      }
+    }, 55);
+  }
+
+  function rotatePlaceholder() {
+    if (!phActive || !placeholderEl) return;
+    placeholderEl.style.transition = "none";
+    typePlaceholder(PLACEHOLDER_TEXTS[phIndex], () => {
+      phIndex = (phIndex + 1) % PLACEHOLDER_TEXTS.length;
+      phTimer = setTimeout(rotatePlaceholder, 200);
+    });
+  }
+
+  function startPlaceholderAnim() {
+    phActive = true;
+    if (placeholderEl) placeholderEl.style.display = "block";
+    rotatePlaceholder();
+  }
+
+  function stopPlaceholderAnim() {
+    phActive = false;
+    clearTimeout(phTimer);
+    if (placeholderEl) {
+      placeholderEl.style.opacity = "0";
+      setTimeout(() => { if (placeholderEl) placeholderEl.style.display = "none"; }, 300);
+    }
+  }
+
+  // Start animated placeholder on load
+  setTimeout(startPlaceholderAnim, 600);
+
+  // ─── SEARCH EXPAND (header collapse left, search full width) ───
+  function activateSearch() {
+    if (header) header.classList.add("search-active");
+    stopPlaceholderAnim();
+  }
+
+  function deactivateSearch() {
+    if (header) header.classList.remove("search-active");
+    if (!searchInput.value.trim()) startPlaceholderAnim();
+  }
+
+  // ─── SEARCH INPUT EVENTS ───────────────────────────────────────
   if (searchInput) {
+    searchInput.addEventListener('focus', () => {
+      activateSearch();
+      const val = searchInput.value.trim();
+      if (val.length >= 1) showSuggestions(val);
+      else toggleSearchPanel(true);
+    });
+
     searchInput.addEventListener('input', () => {
       const val = searchInput.value.trim();
       if (searchClearBtn) searchClearBtn.style.display = val ? 'block' : 'none';
-      const phEl = document.getElementById("searchPhAnim");
-      if (phEl) phEl.style.display = val ? 'none' : 'block';
+      // Hide animated placeholder when typing
+      if (placeholderEl) placeholderEl.style.display = val ? 'none' : 'block';
       if (val.length >= 1) {
         showSuggestions(val);
         toggleSearchPanel(false);
@@ -471,14 +634,29 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
     });
 
-    searchInput.addEventListener('focus', () => {
-      const val = searchInput.value.trim();
-      if (val.length >= 1) showSuggestions(val);
-      else toggleSearchPanel(true);
-    });
-
     searchInput.addEventListener('keydown', e => {
       if (e.key === 'Enter') { searchItems(); searchInput.blur(); }
+    });
+
+    searchInput.addEventListener('blur', () => {
+      setTimeout(() => {
+        if (!document.activeElement?.closest('.search-input-box')) {
+          if (!searchInput.value.trim()) deactivateSearch();
+        }
+      }, 150);
+    });
+  }
+
+  // Back arrow button
+  if (searchBackBtn) {
+    searchBackBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      if (searchClearBtn) searchClearBtn.style.display = 'none';
+      hideSuggestions();
+      toggleSearchPanel(false);
+      deactivateSearch();
+      searchInput.blur();
+      renderItems(allProducts);
     });
   }
 
@@ -486,10 +664,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     searchClearBtn.addEventListener('click', () => {
       searchInput.value = '';
       searchClearBtn.style.display = 'none';
-      const phEl = document.getElementById("searchPhAnim");
-      if (phEl) phEl.style.display = 'block';
+      if (placeholderEl) placeholderEl.style.display = 'block';
       hideSuggestions();
-      renderItems(backendItems);
+      renderItems(allProducts);
       searchInput.focus();
     });
   }
@@ -498,86 +675,99 @@ document.addEventListener("DOMContentLoaded", async () => {
     const inside = searchInput?.contains(e.target)
       || suggestionsDropdown?.contains(e.target)
       || searchPanel?.contains(e.target)
-      || document.getElementById("searchBackBtn")?.contains(e.target);
-    if (!inside) { hideSuggestions(); toggleSearchPanel(false); }
+      || searchBackBtn?.contains(e.target);
+    if (!inside) {
+      hideSuggestions();
+      toggleSearchPanel(false);
+      if (!searchInput?.value.trim()) deactivateSearch();
+    }
   });
 
   if (clearHistoryBtn) clearHistoryBtn.addEventListener('click', () => {
-    localStorage.removeItem("recentSearches");
+    localStorage.removeItem("recentSearches_store");
     renderRecentSearches();
   });
 
-  // ─── TAB BAR ──────────────────────────────────────────────────
-  window.setActiveTab = function(element, url) {
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    element.classList.add('active');
-    const underline = document.querySelector('.underline');
-    const idx = Array.from(document.querySelectorAll('.tab')).indexOf(element);
-    if (underline) {
-      underline.style.width = `${100 / document.querySelectorAll('.tab').length}%`;
-      underline.style.transform = `translateX(${idx * 100}%)`;
-    }
-    setTimeout(() => {
-      if (window.location.pathname.split('/').pop() !== url) window.location.href = url;
-    }, 150);
-  };
-
-  // ─── ADS SLIDER ───────────────────────────────────────────────
+  // ─── ADS ───────────────────────────────────────────────────────
   function getAdName(ad) {
-    const fields = ['name','title','text','label','caption','heading','description','adName','adTitle'];
+    const fields = ['name','title','text','label','caption','heading','description','adName','adTitle','storeName','store'];
     for (const f of fields) if (ad[f] && typeof ad[f] === 'string') return ad[f].trim();
     for (const k in ad) if (typeof ad[k] === 'string' && ad[k].length < 100) return ad[k].trim();
     return '';
   }
 
-  async function loadSliderImages() {
-    showAdsSkeleton();
-    try {
-      const res = await fetch("https://delight-backend--araindaniyalo2.replit.app/admin/ads");
-      const ads = await res.json();
-      const adFilters = ["Delight.pk","Delight.pk1","Delight.pk2","Delight.pk3","Delight.pk4","Delight.pk5","Delight.pk6","Delight.pk7"];
-      const matched = adFilters.reduce((arr, f, i) => {
-        const ad = ads.find(a => getAdName(a).toLowerCase() === f.toLowerCase());
-        if (ad) arr.push({ ...ad, id: `ad${i+1}` });
-        return arr;
-      }, []);
-
-      if (matched.length > 0) {
-        swiperWrapper.innerHTML = matched.map(ad =>
-          `<div class="swiper-slide" id="${ad.id}"><img src="${ad.image}" alt="${getAdName(ad)||'Ad'}" loading="lazy"></div>`
-        ).join('');
-        hideAdsSkeleton();
-        adSlider.style.display = "block";
-        if (swiperInstance) swiperInstance.destroy(true, true);
-        swiperInstance = new Swiper(".mySwiper", {
-          loop: matched.length > 1,
-          autoplay: { delay: 3000, disableOnInteraction: false },
-          pagination: { el: ".swiper-pagination", clickable: true, dynamicBullets: matched.length > 5 }
-        });
-      } else { hideAdsSkeleton(); adSlider.style.display = "none"; }
-    } catch(e) { hideAdsSkeleton(); adSlider.style.display = "none"; }
+  function adMatchesStore(ad) {
+    const n = getAdName(ad).toLowerCase();
+    return AD_NAMES.some(a => a.toLowerCase() === n);
   }
 
-  // ─── FLASH SALE ───────────────────────────────────────────────
+  // ─── AD BANNER HELPERS ─────────────────────────────────────────
+  function escAttr(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // Sirf http/https links allow hain (javascript: wagera block)
+  function safeAdLink(raw) {
+    if (!raw || typeof raw !== "string") return "";
+    let l = raw.trim();
+    if (!l) return "";
+    if (!/^https?:\/\//i.test(l)) {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(l)) return "";   // koi aur scheme
+      l = "https://" + l.replace(/^\/+/, "");
+    }
+    try { return new URL(l).href; } catch (e) { return ""; }
+  }
+
+  function adSlideHTML(ad) {
+    const link = safeAdLink(ad.link);
+    const img  = `<img src="${escAttr(ad.image)}" alt="Delightpk offer" loading="lazy" draggable="false">`;
+    if (!link) {
+      return `<div class="swiper-slide ad-slide"><div class="ad-card">${img}</div></div>`;
+    }
+    let sameSite = false;
+    try { sameSite = new URL(link).host === location.host; } catch (e) {}
+    const target = sameSite ? "" : ' target="_blank" rel="noopener noreferrer"';
+    return `<div class="swiper-slide ad-slide"><a class="ad-card has-link" href="${escAttr(link)}"${target}>${img}<span class="ad-cta">Shop now</span></a></div>`;
+  }
+
+  function sortAdsByOrder(ads, adNames) {
+    const sorted = [];
+    const adMap = new Map();
+    ads.forEach(ad => { const k = getAdName(ad).toLowerCase(); if (!adMap.has(k)) adMap.set(k, ad); });
+    adNames.forEach(name => {
+      const key = name.toLowerCase();
+      if (adMap.has(key)) { sorted.push(adMap.get(key)); adMap.delete(key); }
+    });
+    adMap.forEach(ad => sorted.push(ad));
+    return sorted;   // Delightpk ka purana order (Delight.pk, pk1, pk2 ...)
+  }
+
+  async function loadSliderImages() {
+    return loadSliderWithCache();
+  }
+
+  // ─── FLASH SALE ────────────────────────────────────────────────
   async function loadFlashSale() {
-    if (!flashSaleContainer) return;
+    if (!flashSaleContainer || !flashSaleBox) return;
     try {
-      const res = await fetch("https://delight-backend--araindaniyalo2.replit.app/products");
+      const res = await fetch(`${API_BASE}/products`);
       let products = await res.json();
-      products = products.map(p => {
+
+            products = products.map(p => {
         const price = parseInt(p.price?.toString().replace(/[^\d]/g, "")) || 0;
         const discount = parseInt(p.discount?.toString().replace(/[^\d]/g, "")) || 0;
         const pct = price > 0 ? Math.round((discount / price) * 100) : 0;
         return { ...p, discountPercentage: pct, finalPrice: price - discount };
-      }).filter(p => p.discountPercentage >= 30);
+      }).filter(p => p.discountPercentage >= 40);
 
       products = shuffleArray(products);
       flashSaleContainer.innerHTML = "";
 
-      if (!products.length) {
-        flashSaleContainer.innerHTML = `<p style="padding:16px;color:var(--primary);font-weight:700;">No flash sale items right now</p>`;
-        return;
-      }
+      if (!products.length) { flashSaleBox.style.display = "none"; return; }
+
+      flashSaleBox.dataset.hasItems = "1";
+      flashSaleBox.style.display = "block";
 
       products.forEach(product => {
         const card = document.createElement("div");
@@ -601,21 +791,23 @@ document.addEventListener("DOMContentLoaded", async () => {
         flashSaleContainer.appendChild(card);
       });
     } catch(e) {
-      flashSaleContainer.innerHTML = "<p style='padding:16px;'>Keep Internet Connection</p>";
+      console.error("Flash sale error:", e);
+      flashSaleBox.style.display = "none";
     }
   }
 
-  // ─── ALL PRODUCTS ─────────────────────────────────────────────
-  async function loadBackendProducts() {
+  // ─── LOAD PRODUCTS ─────────────────────────────────────────────
+  async function loadProducts() {
     showProductsSkeleton();
     try {
-      const res = await fetch("https://delight-backend--araindaniyalo2.replit.app/products");
+      const res  = await fetch(`${API_BASE}/products`);
       const data = await res.json();
-      backendItems = shuffleArray(data);
-      renderItems(backendItems);
+      allProducts = shuffleArray(data);
+      renderItems(allProducts);
+      renderRecentSearches();
     } catch(e) {
       hideProductsSkeleton();
-      container.innerHTML = "<p style='padding:20px;text-align:center;'>Keep Internet Connection</p>";
+      container.innerHTML = "<p style='padding:20px;text-align:center;color:#777;'>⚠️ Keep Internet Connection</p>";
     }
   }
 
@@ -636,69 +828,73 @@ document.addEventListener("DOMContentLoaded", async () => {
     } catch(e) { return null; }
   }
 
-  // ─── ADS WITH CACHE ───────────────────────────────────────────
-  async function loadSliderWithCache() {
-    const cached = loadCache("dlpk_ads");
-    const matched = cached || await (async () => {
-      showAdsSkeleton();
-      try {
-        const res = await fetch("https://delight-backend--araindaniyalo2.replit.app/admin/ads");
-        const ads = await res.json();
-        const adFilters = ["Delight.pk","Delight.pk1","Delight.pk2","Delight.pk3","Delight.pk4","Delight.pk5","Delight.pk6","Delight.pk7"];
-        const m = adFilters.reduce((arr, f, i) => {
-          const ad = ads.find(a => getAdName(a).toLowerCase() === f.toLowerCase());
-          if (ad) arr.push({ ...ad, id: `ad${i+1}` });
-          return arr;
-        }, []);
-        saveCache("dlpk_ads", m);
-        return m;
-      } catch(e) { hideAdsSkeleton(); return []; }
-    })();
+  function initSwiper(adsArr) {
+    swiperWrapper.innerHTML = adsArr.map(adSlideHTML).join('');
+    adSlider.classList.toggle("ad-single", adsArr.length === 1);
+    hideAdsSkeleton();
+    adSlider.style.display = "block";
+    if (swiperInstance) { try { swiperInstance.destroy(true,true); } catch(e){} }
+    swiperInstance = new Swiper(".mySwiper", {
+      slidesPerView: "auto",
+      spaceBetween: 10,
+      slidesOffsetBefore: 12,
+      slidesOffsetAfter: 12,
+      rewind: adsArr.length > 1,
+      watchOverflow: true,
+      autoplay: adsArr.length > 1 ? { delay: 3500, disableOnInteraction: false } : false,
+      pagination: { el: ".swiper-pagination", clickable: true }
+    });
+  }
 
-    if (matched.length > 0) {
-      swiperWrapper.innerHTML = matched.map(ad =>
-        `<div class="swiper-slide" id="${ad.id}"><img src="${ad.image}" alt="${getAdName(ad)||'Ad'}" loading="lazy"></div>`
-      ).join('');
-      hideAdsSkeleton();
-      adSlider.style.display = "block";
-      if (swiperInstance) { try { swiperInstance.destroy(true,true); } catch(e){} }
-      swiperInstance = new Swiper(".mySwiper", {
-        loop: matched.length > 1,
-        autoplay: { delay: 3000, disableOnInteraction: false },
-        pagination: { el: ".swiper-pagination", clickable: true, dynamicBullets: matched.length > 5 }
-      });
-    } else {
-      hideAdsSkeleton();
-      adSlider.style.display = "none";
+  async function loadSliderWithCache() {
+    const cached = loadCache("dlpk_ads_v2");
+    const hadCache = !!(cached && cached.length > 0);
+    if (hadCache) initSwiper(cached); else showAdsSkeleton();
+
+    // Hamesha fresh data bhi lo (link/image change ho to 5 min cache ka wait na ho)
+    try {
+      const res = await fetch(`${API_BASE}/admin/ads`);
+      const ads = await res.json();
+      const matchedAds = ads.filter(ad => adMatchesStore(ad));
+      const sortedAds  = sortAdsByOrder(matchedAds, AD_NAMES);
+      if (sortedAds.length > 0) {
+        saveCache("dlpk_ads_v2", sortedAds);
+        if (!hadCache || JSON.stringify(cached) !== JSON.stringify(sortedAds)) initSwiper(sortedAds);
+      } else {
+        try { sessionStorage.removeItem("dlpk_ads_v2"); } catch(e) {}
+        hideAdsSkeleton();
+        adSlider.style.display = "none";
+      }
+    } catch(e) {
+      if (!hadCache) { hideAdsSkeleton(); adSlider.style.display = "none"; }
     }
   }
 
-  // ─── FLASH SALE WITH CACHE ────────────────────────────────────
   async function loadFlashSaleWithCache() {
-    if (!flashSaleContainer) return;
+    if (!flashSaleContainer || !flashSaleBox) return;
     const cached = loadCache("dlpk_flash");
-    const productsToRender = cached || await (async () => {
+    const products = cached || await (async () => {
       try {
-        const res = await fetch("https://delight-backend--araindaniyalo2.replit.app/products");
-        let products = await res.json();
-        products = products.map(p => {
+        const res = await fetch(`${API_BASE}/products`);
+        let data = await res.json();
+                data = data.map(p => {
           const price    = parseInt((p.price||"0").toString().replace(/[^\d]/g,"")) || 0;
           const discount = parseInt((p.discount||"0").toString().replace(/[^\d]/g,"")) || 0;
           const pct      = price > 0 ? Math.round((discount/price)*100) : 0;
           return { ...p, discountPercentage: pct, finalPrice: price - discount };
-        }).filter(p => p.discountPercentage >= 30);
-        products = shuffleArray(products);
-        saveCache("dlpk_flash", products);
-        return products;
+        }).filter(p => p.discountPercentage >= 40);
+        data = shuffleArray(data);
+        if (data.length) saveCache("dlpk_flash", data);
+        return data;
       } catch(e) { return []; }
     })();
 
     flashSaleContainer.innerHTML = "";
-    if (!productsToRender.length) {
-      flashSaleContainer.innerHTML = `<p style="padding:16px;color:var(--primary);font-weight:700;">No flash sale items right now</p>`;
-      return;
-    }
-    productsToRender.forEach(product => {
+    if (!products.length) { flashSaleBox.style.display = "none"; return; }
+
+    flashSaleBox.dataset.hasItems = "1";
+    flashSaleBox.style.display = "block";
+    products.forEach(product => {
       const card = document.createElement("div");
       card.className = "flash-sale-card";
       card.innerHTML = `
@@ -721,33 +917,53 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  // ─── PRODUCTS WITH CACHE ──────────────────────────────────────
   async function loadProductsWithCache() {
     const cached = loadCache("dlpk_products");
     if (cached) {
-      backendItems = cached;
-      renderItems(backendItems);
-      return;
-    }
-    showProductsSkeleton();
-    try {
-      const res = await fetch("https://delight-backend--araindaniyalo2.replit.app/products");
-      const data = await res.json();
-      backendItems = shuffleArray(data);
-      saveCache("dlpk_products", backendItems);
-      renderItems(backendItems);
-    } catch(e) {
-      hideProductsSkeleton();
-      if (container) container.innerHTML = "<p style='padding:20px;text-align:center;'>Keep Internet Connection</p>";
+      allProducts = cached;
+      renderItems(allProducts);
+      renderRecentSearches();
+    } else {
+      showProductsSkeleton();
+      try {
+        const res  = await fetch(`${API_BASE}/products`);
+        const data = await res.json();
+        allProducts = shuffleArray(data);
+        saveCache("dlpk_products", allProducts);
+        renderItems(allProducts);
+        renderRecentSearches();
+      } catch(e) {
+        hideProductsSkeleton();
+        if (container) container.innerHTML = "<p style='padding:20px;text-align:center;color:#777;'>⚠️ Keep Internet Connection</p>";
+      }
     }
   }
 
-  // ─── INIT ─────────────────────────────────────────────────────
+  // ─── TAB BAR (All Items | Shops) ───────────────────────────────
+  window.setActiveTab = function(element, url) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    element.classList.add('active');
+    const underline = document.querySelector('.underline');
+    const idx = Array.from(document.querySelectorAll('.tab')).indexOf(element);
+    if (underline) {
+      underline.style.width = `${100 / document.querySelectorAll('.tab').length}%`;
+      underline.style.transform = `translateX(${idx * 100}%)`;
+    }
+    setTimeout(() => {
+      if (window.location.pathname.split('/').pop() !== url) window.location.href = url;
+    }, 150);
+  };
+
+  // ─── INIT ──────────────────────────────────────────────────────
+  if (sellerNameEl) { const n = STORE_CONFIG.name; sellerNameEl.innerHTML = `<span class="store-marquee"><span class="mq-a">${n}<span class="mq-dot">&nbsp;&nbsp;•&nbsp;&nbsp;</span></span><span class="mq-b">${n}&nbsp;&nbsp;•&nbsp;&nbsp;</span></span>`; }
+  if (sellerLogoEl) sellerLogoEl.src = STORE_CONFIG.logo;
+
   const savedScroll = sessionStorage.getItem("dlpk_scroll");
+
   await loadSliderWithCache();
   await loadFlashSaleWithCache();
-  if (flashSaleBox) flashSaleBox.style.display = "block";
-  await loadProductsWithCache(); // renderRecentlyViewed called inside renderItems
+  await loadProductsWithCache();
+  // Note: renderRecentlyViewed() is called inside renderItems() after first 6 cards
 
   if (savedScroll) {
     sessionStorage.removeItem("dlpk_scroll");
@@ -759,126 +975,44 @@ document.addEventListener("DOMContentLoaded", async () => {
 window.addEventListener("pagehide", () => {
   sessionStorage.setItem("dlpk_scroll", String(window.scrollY));
 });
+
 // ─── WHATSAPP BUTTON ──────────────────────────────────────────
 (function() {
-  const btn = document.getElementById("waBtn");
-  if (!btn) return;
-  let visible = false, hideTimer = null;
+  const waBtn = document.getElementById("waFloatBtn");
+  if (!waBtn) return;
+
+  // Start hidden
+  waBtn.style.opacity = "0";
+  waBtn.style.transform = "scale(0) rotate(-90deg)";
+  waBtn.style.transition = "opacity 0.45s ease, transform 0.5s cubic-bezier(0.34,1.56,0.64,1)";
+
+  let waVisible = false;
+  let hideTimer = null;
 
   function showWa() {
-    if (visible) return;
-    visible = true;
-    btn.classList.add("visible");
+    if (waVisible) return;
+    waVisible = true;
+    waBtn.style.opacity = "1";
+    waBtn.style.transform = "scale(1) rotate(0deg)";
+    waBtn.style.pointerEvents = "auto";
+
+    // Hide after 60 seconds
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(hideWa, 60000); // hide after 1 min
+    hideTimer = setTimeout(hideWa, 60000);
   }
+
   function hideWa() {
-    visible = false;
-    btn.classList.remove("visible");
+    waVisible = false;
+    waBtn.style.opacity = "0";
+    waBtn.style.transform = "scale(0) rotate(90deg)";
+    waBtn.style.pointerEvents = "none";
   }
 
-  window.addEventListener("scroll", () => { if (window.scrollY > 180) showWa(); }, { passive: true });
-  setTimeout(showWa, 3000); // show after 3s on mobile
-})();
+  // Show on scroll past 200px
+  window.addEventListener("scroll", function() {
+    if (window.scrollY > 200) showWa();
+  }, { passive: true });
 
-// ─── ANIMATED SEARCH PLACEHOLDER (Daraz style) ───────────────
-(function() {
-  const input  = document.getElementById("searchInput");
-  const phEl   = document.getElementById("searchPhAnim");
-  const header = document.getElementById("mainHeader");
-  const backBtn= document.getElementById("searchBackBtn");
-  const iconEl = document.getElementById("searchIconEl");
-  const clearBtn= document.getElementById("searchClearBtn");
-  if (!input || !phEl || !header) return;
-
-  const TEXTS = [
-    "Search products...",
-    "Smart Watches ⌚",
-    "Earbuds & Headphones 🎧",
-    "Fashion & Dresses 👗",
-    "Home Gadgets 🏠",
-    "Power Banks 🔋",
-    "Tripod Stands 📷",
-    "Jewelry & Rings 💍",
-  ];
-
-  let idx = 0, timer = null, active = true;
-
-  function type(text, cb) {
-    let i = 0;
-    phEl.textContent = "";
-    phEl.style.opacity = "1";
-    const iv = setInterval(() => {
-      if (!active) { clearInterval(iv); return; }
-      phEl.textContent = text.slice(0, ++i);
-      if (i >= text.length) {
-        clearInterval(iv);
-        setTimeout(() => {
-          phEl.style.transition = "opacity 0.3s ease";
-          phEl.style.opacity = "0";
-          setTimeout(() => { if (active && cb) cb(); }, 340);
-        }, 1800);
-      }
-    }, 55);
-  }
-
-  function rotate() {
-    if (!active) return;
-    phEl.style.transition = "none";
-    type(TEXTS[idx], () => {
-      idx = (idx + 1) % TEXTS.length;
-      timer = setTimeout(rotate, 200);
-    });
-  }
-
-  function startAnim() {
-    active = true;
-    phEl.style.display = "block";
-    rotate();
-  }
-
-  function stopAnim() {
-    active = false;
-    clearTimeout(timer);
-    phEl.style.opacity = "0";
-    setTimeout(() => { phEl.style.display = "none"; }, 300);
-  }
-
-  setTimeout(startAnim, 500);
-
-  // Search expand
-  function expandSearch() {
-    header.classList.add("search-active");
-    stopAnim();
-  }
-  function collapseSearch() {
-    header.classList.remove("search-active");
-    if (!input.value.trim()) startAnim();
-  }
-
-  input.addEventListener("focus", expandSearch);
-  input.addEventListener("blur", () => {
-    setTimeout(() => {
-      if (!document.activeElement?.closest(".search-input-box")) {
-        if (!input.value.trim()) collapseSearch();
-      }
-    }, 150);
-  });
-  input.addEventListener("input", () => {
-    const v = input.value.trim();
-    phEl.style.display = v ? "none" : "block";
-    if (clearBtn) clearBtn.style.display = v ? "block" : "none";
-  });
-
-  if (backBtn) {
-    backBtn.addEventListener("click", () => {
-      input.value = "";
-      if (clearBtn) clearBtn.style.display = "none";
-      phEl.style.display = "block";
-      collapseSearch();
-      input.blur();
-      // re-render all products
-      if (typeof renderItemsGlobal === "function") renderItemsGlobal();
-    });
-  }
+  // Show after 3s on mobile even without scroll
+  setTimeout(showWa, 3000);
 })();
