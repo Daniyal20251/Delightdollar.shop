@@ -23,7 +23,7 @@
 
 const DelightTheme = (() => {
 
-  const API = "https://delight-backend--araindaniyalo2.replit.app";
+  const API = "https://delight-lilac.vercel.app";
 
   // ── THEME SELLER LOCK ──
   // Delightpk ek general (Daraz jaisi) multi-seller site hai. Theme SIRF is seller

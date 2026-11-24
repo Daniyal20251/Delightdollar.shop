@@ -3,7 +3,7 @@
    - storeUrl(): store ke andar ke links me ?phone= apne aap lagata hai
    - THEME alag hai: themeEngine.js hamesha sirf seller 03133196595 ki theme lagata hai (store ki nahi) */
 (function () {
-  var API = "https://delight-backend--araindaniyalo2.replit.app";
+  var API = "https://delight-lilac.vercel.app";
   var PAGES = ["Store.html","Categories Stores.html","Cart Stores.html","Profile Stores.html",
                "Category Results Stores.html","Stores Login.html","Stores Signup.html",
                "Stores itemDetails.html","Stores Orders.html","Stores Cart Orders.html"];

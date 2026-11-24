@@ -273,7 +273,7 @@
       const skeleton  = document.getElementById('storesSkeleton');
       const container = document.getElementById('storesContainer');
       try {
-        const res = await fetch("https://delight-backend--araindaniyalo2.replit.app/all-stores");
+        const res = await fetch("https://delight-lilac.vercel.app/all-stores");
         allStores = await res.json();
         if (!allStores || !allStores.length) {
           skeleton.style.display = 'none';
