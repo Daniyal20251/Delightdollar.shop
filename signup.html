@@ -150,7 +150,18 @@
         if (res.ok && data.success) {
           localStorage.setItem("customer", JSON.stringify({ id: data.user.id, name: data.user.name, phone: data.user.phone }));
           showToast("Signup successful! Redirecting...", "success");
-          setTimeout(() => { window.location.href = "profile.html"; }, 1000);
+          let next = sessionStorage.getItem("afterLogin") || "profile.html";
+          try {
+            const r = await fetch("https://delight-lilac.vercel.app/login", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ phone, password: pass })
+            });
+            const d = await r.json();
+            if (!d.token) throw 0;
+            localStorage.setItem("token_customer", d.token);
+            sessionStorage.removeItem("afterLogin");
+          } catch { if (next !== "profile.html") next = "login.html"; }
+          setTimeout(() => { window.location.href = next; }, 1000);
         } else {
           showToast(data.message || "Signup failed. Try again.", "error");
           setLoading(false);
