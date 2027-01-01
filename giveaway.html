@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Giveaway | Delightpk</title>
+<style>
+  body{margin:0;font-family:system-ui,sans-serif;background:#fff4eb;color:#241a12;text-align:center}
+  main{max-width:420px;margin:auto;padding:24px 16px}
+  img{max-width:100%;border-radius:12px}
+  progress{width:100%;height:14px;accent-color:#ff6b00}
+  button{width:100%;padding:16px;border:0;border-radius:10px;background:#ff6b00;color:#fff;font-size:18px;font-weight:700}
+  button:disabled{background:#999}
+  ul{text-align:left;line-height:1.7}
+  a{color:#b34b00}
+</style>
+</head>
+<body>
+<main>
+  <a href="index.html">Back to store</a>
+  <h1 id="title"></h1>
+  <img id="photo" alt="Giveaway prize">
+  <p><s>Rs. 1,200</s> <strong>Rs. 0, completely free</strong></p>
+  <p id="count">Loading...</p>
+  <progress id="bar" value="0" max="500"></progress>
+  <p><button id="join" disabled>Join for free</button></p>
+  <p id="msg" role="status"></p>
+  <ul>
+    <li>Entry is completely free. No purchase required.</li>
+    <li>One entry per customer account.</li>
+    <li>1 winner is drawn at random once 500 entries are complete.</li>
+  </ul>
+</main>
+<script>
+  // Yahan apna product likhein
+  const PRODUCT = { name: "Stainless Steel Digital Watch (Silver)", image: "watch.jpg" };
+  const API = "https://delight-lilac.vercel.app/giveaway";
+  const $ = (id) => document.getElementById(id);
+  $("title").textContent = "Win: " + PRODUCT.name;
+  $("photo").src = PRODUCT.image;
+
+  async function load() {
+    try {
+      const r = await fetch(API + "/status");
+      if (!r.ok) throw 0;
+      const s = await r.json();
+      $("count").textContent = s.count + " / " + s.limit + " participants joined";
+      $("bar").value = s.count;
+      $("join").disabled = s.count >= s.limit || !!s.winner;
+      if (s.winner) $("msg").textContent = "Winner: " + s.winner.name + " (" + s.winner.phone + ")";
+    } catch { $("count").textContent = "Could not load. Please refresh the page."; }
+  }
+
+  function goLogin() {
+    sessionStorage.setItem("afterLogin", "giveaway.html");
+    location.href = "login.html";
+  }
+
+  $("join").onclick = async () => {
+    const token = localStorage.getItem("token_customer");
+    if (!token) return goLogin();
+    $("join").disabled = true;
+    try {
+      const r = await fetch(API + "/join", { method: "POST", headers: { Authorization: "Bearer " + token } });
+      if (r.status === 401) return goLogin();
+      const d = await r.json();
+      await load();
+      $("msg").textContent = r.ok ? "You are entered. Good luck!" : r.status === 409 ? "This giveaway is closed." : "Something went wrong. Please try again.";
+    } catch {
+      $("msg").textContent = "Check your internet connection and try again.";
+      $("join").disabled = false;
+    }
+  };
+  load();
+</script>
+</body>
+</html>

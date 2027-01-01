@@ -149,8 +149,11 @@
         const data = await res.json();
         if (res.ok && data.success) {
           localStorage.setItem("customer", JSON.stringify({ id: data.user.id, name: data.user.name, phone: data.user.phone }));
+          localStorage.setItem("token_customer", data.token);
+          const next = sessionStorage.getItem("afterLogin") || "profile.html";
+          sessionStorage.removeItem("afterLogin");
           showToast("Login successful! Redirecting...", "success");
-          setTimeout(() => { window.location.href = "profile.html"; }, 1000);
+          setTimeout(() => { window.location.href = next; }, 1000);
         } else {
           showToast(data.message || "Login failed. Check credentials.", "error");
           setLoading(false);
