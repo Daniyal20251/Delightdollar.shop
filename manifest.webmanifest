@@ -1,15 +1,15 @@
 {
   "id": "/",
-  "name": "Delightpk",
-  "short_name": "Delightpk",
-  "description": "Delightpk: fashion, watches, toys, kitchen accessories and lifestyle products in Pakistan.",
+  "name": "Delight",
+  "short_name": "Delight",
+  "description": "Delight: fashion, watches, toys, kitchen accessories and lifestyle products in Pakistan.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "lang": "en",
   "background_color": "#ffffff",
-  "theme_color": "#e9ebee",
+  "theme_color": "#ffffff",
   "categories": [
     "shopping",
     "lifestyle"

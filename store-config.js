@@ -1,4 +1,4 @@
-/* store-config.js — Delightpk per-seller store pages (Store.html?phone=03xxxxxxxxx)
+/* store-config.js — Delight per-seller store pages (Store.html?phone=03xxxxxxxxx)
    - STORE_CONFIG (phone / name / logo) URL ke ?phone se banta hai, seller ki info backend se aati hai
    - storeUrl(): store ke andar ke links me ?phone= apne aap lagata hai
    - THEME alag hai: themeEngine.js hamesha sirf seller 03133196595 ki theme lagata hai (store ki nahi) */

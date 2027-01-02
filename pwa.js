@@ -1,4 +1,4 @@
-/* Delightpk — PWA: service worker + professional "Install app" card
+/* Delight — PWA: service worker + professional "Install app" card
    - Service worker har page par register hota hai (offline + fast load)
    - Install card SIRF home (index.html / store) par dikhta hai
    - Cross (×) ya native "Cancel" dabane ke baad card us visit me dobara nahi aata,
@@ -102,14 +102,14 @@
     var card = document.createElement('div');
     card.id = 'dlpkInstallCard';
     card.setAttribute('role', 'dialog');
-    card.setAttribute('aria-label', 'Install Delightpk app');
+    card.setAttribute('aria-label', 'Install Delight app');
 
     var img = document.createElement('img');
-    img.className = 'ci-icon'; img.src = ICON; img.alt = 'Delightpk';
+    img.className = 'ci-icon'; img.src = ICON; img.alt = 'Delight';
     card.appendChild(img);
 
     var txt = document.createElement('div'); txt.className = 'ci-text';
-    var t = document.createElement('p'); t.className = 'ci-title'; t.textContent = 'Delightpk';
+    var t = document.createElement('p'); t.className = 'ci-title'; t.textContent = 'Delight';
     var sub = document.createElement('p'); sub.className = 'ci-sub'; sub.textContent = subtitle;
     txt.appendChild(t); txt.appendChild(sub); card.appendChild(txt);
 

@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Delightpk">
+  <meta name="apple-mobile-web-app-title" content="Delight">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <script src="pwa.js" defer></script>
 
@@ -36,9 +36,10 @@
   </noscript>
   <!-- ===== END META PIXEL ===== -->
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#e9ebee">
+  <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="responsive.css">
 <style>@supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}</style>
+  <link rel="preload" as="image" href="Delight icons/ShoppingTrolly.webp">
 </head>
 <body data-page="cart">
 
@@ -79,7 +80,7 @@
 <script>
 const STORE_CONFIG = {
   phone: "03133196595",
-  name: "Delightpk",
+  name: "Delight",
   logo: "/logo.png"
 };
 
@@ -96,7 +97,7 @@ function renderCart() {
   if (cart.length === 0) {
     cartContainer.innerHTML = `
       <div class="empty-cart-container">
-        <img src="Delight icons/ShoppingTrolly.png" alt="Empty Cart" class="empty-cart-icon">
+        <img src="Delight icons/ShoppingTrolly.webp" width="180" height="180" fetchpriority="high" decoding="async" alt="Empty Cart" class="empty-cart-icon">
         <div class="empty-cart-title">Your Cart is Empty</div>
         <div class="empty-cart-subtitle">Looks like you haven't added<br>anything to your cart yet.</div>
       </div>

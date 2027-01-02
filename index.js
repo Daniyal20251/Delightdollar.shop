@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const STORE_CONFIG = {
     phone: null,                      // marketplace: sab sellers ke products
-    name: "Delightpk",
+    name: "Delight",
     logo: "/logo.png"
   };
 
@@ -776,7 +776,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function adSlideHTML(ad) {
     const link = safeAdLink(ad.link);
-    const img  = `<img src="${escAttr(ad.image)}" alt="Delightpk offer" loading="lazy" draggable="false">`;
+    const img  = `<img src="${escAttr(ad.image)}" alt="Delight offer" loading="lazy" draggable="false">`;
     if (!link) {
       return `<div class="swiper-slide ad-slide"><div class="ad-card">${img}</div></div>`;
     }
@@ -795,7 +795,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (adMap.has(key)) { sorted.push(adMap.get(key)); adMap.delete(key); }
     });
     adMap.forEach(ad => sorted.push(ad));
-    return sorted;   // Delightpk ka purana order (Delight.pk, pk1, pk2 ...)
+    return sorted;   // Delight ka purana order (Delight.pk, pk1, pk2 ...)
   }
 
   async function loadSliderImages() {

@@ -711,7 +711,7 @@ const DelightTheme = (() => {
     // Browser address-bar colour bhi theme ke saath
     let meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta); }
-    meta.setAttribute("content", t.accentDark);
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute("content", t.bg));
 
     // Body ko visible karo
     revealBody();
@@ -802,6 +802,8 @@ const DelightTheme = (() => {
 
   // Safety: jin pages par apply() call nahi hota wahan body chhupi na reh jaye
   document.addEventListener("DOMContentLoaded", () => {
+    const themeStyle = document.getElementById("__delight_theme__");
+    if (themeStyle && document.querySelector(".chat-input-area")) document.head.appendChild(themeStyle);
     setTimeout(() => { if (!applyCalled) injectCSS(THEMES[readLast()] || THEMES["default"]); }, 60);
   });
   // Aakhri safety: kisi bhi halat me 3.5 sec baad page zaroor dikhe

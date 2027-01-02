@@ -715,7 +715,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function adSlideHTML(ad) {
     const link = safeAdLink(ad.link);
-    const img  = `<img src="${escAttr(ad.image)}" alt="Delightpk offer" loading="lazy" draggable="false">`;
+    const img  = `<img src="${escAttr(ad.image)}" alt="Delight offer" loading="lazy" draggable="false">`;
     if (!link) {
       return `<div class="swiper-slide ad-slide"><div class="ad-card">${img}</div></div>`;
     }

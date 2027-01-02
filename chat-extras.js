@@ -21,7 +21,7 @@
   if (Notification.permission === "granted") return void subscribe().catch(function () {});
   var b = document.createElement("button");
   b.textContent = "Notify me when the seller replies";
-  b.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:999;border:0;border-radius:99px;padding:10px 16px;background:#111827;color:#fff;font:600 13px system-ui";
+  b.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:999;border:0;border-radius:99px;padding:10px 16px;background:var(--chat-header-bg,#111827);color:#fff;font:600 13px system-ui";
   b.onclick = function () { b.remove(); Notification.requestPermission().then(function (p) { if (p === "granted") subscribe().catch(function () {}); }); };
   document.body.appendChild(b);
 })();
