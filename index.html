@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <script src="themeEngine.js"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ===== PRIMARY SEO ===== -->
   <title>Delightpk - Online Shopping in Pakistan | Fashion, Electronics & Home Essentials</title>
@@ -68,7 +68,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Delightpk">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -204,7 +204,7 @@
 
   
 <style>@supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}</style>
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="filters.css">
 </head>
 <body data-page="home">
 
@@ -212,7 +212,7 @@
   <header>
     <div class="header-left">
       <div class="logo1">
-        <img id="sellerLogo" src="logo-header.png" width="36" height="36" alt="Delightpk">
+        <img id="sellerLogo" src="/logo.png" width="40" height="40" alt="Seller Logo">
       </div>
       <h1 id="sellerName"></h1>
     </div>
@@ -256,7 +256,7 @@
 
   <!-- ===== TABS: All Items | Shops ===== -->
   <div class="tab-bar">
-    <div class="tab active" data-tab="all" onclick="showTab('all')">All</div>
+    <div class="tab active" data-tab="all" onclick="showTab('all')">All Items</div>
     <div class="tab" data-tab="bachat" onclick="showTab('bachat')">Bachat Bazar</div>
     <div class="tab" onclick="setActiveTab(this, 'Delightstore.html')">Shops</div>
     <div class="underline"></div>
@@ -318,7 +318,7 @@
   <div class="products-section-header" id="allProductsHeader" style="display:none;">
     <div class="section-title">
       <span class="bag-anim">🛍️</span>
-      <span id="listTitle">All products</span> <small id="listCount"></small>
+      <span id="listTitle">All Products</span> <small id="listCount"></small>
     </div>
   </div>
 
@@ -390,6 +390,7 @@
   </nav>
 
 
+  <script src="dropdown.js"></script>
   <script src="index.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 

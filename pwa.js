@@ -133,6 +133,7 @@
   var deferred = null, shown = false;
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
+    lsSet(DONE, ''); ckSet(DONE, ''); window.name = String(window.name || '').replace(DONE + '=1', '');
     if (isBlocked()) return;                       // pehle cancel kiya tha → kuch nahi dikhana
     deferred = e;
     var open = function () {
@@ -157,6 +158,15 @@
     var b = document.getElementById('dlpkInstallCard');
     if (b) b.remove();
   });
+
+  /* Android: browser prompt na de to menu wala tareeqa batao */
+  if (/android/i.test(ua)) {
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        if (!deferred && !shown) showCard('Open in Chrome, tap the \u22ee menu, then "Add to Home screen"', null, '');
+      }, 6000);
+    });
+  }
 
   /* ---------- iPhone Safari: sirf hint ---------- */
   if (isIOS) {

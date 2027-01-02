@@ -449,7 +449,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     itemsToRender = applyFilters(source);
     const filtered = isFiltered();
     document.body.classList.toggle("filtering", filtered || searching);
-    $("listTitle").textContent = tab === "bachat" ? "Bachat Bazar: under Rs. 1,000" : searching ? "Search results" : "All products";
+    $("listTitle").textContent = tab === "bachat" ? "Bachat Bazar: under Rs. 1,000" : searching ? "Search results" : "All Products";
     $("listCount").textContent = `${itemsToRender.length} items`;
     if (adSlider) adSlider.style.display = hideExtras ? "none" : "block";
     if (adsSkeleton) adsSkeleton.style.display = "none";
