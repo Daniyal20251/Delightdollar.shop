@@ -741,7 +741,7 @@ const DelightTheme = (() => {
     // Browser address-bar colour bhi theme ke saath
     let meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta); }
-    meta.setAttribute("content", "#ffffff");
+    meta.setAttribute("content", "#ff6b00");
 
     // Body ko visible karo
     revealBody();

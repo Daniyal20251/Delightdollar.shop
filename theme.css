@@ -1,18 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap');
 html body{--o:#ff6b00;--od:#c2410c;--ink:#1c2333;--line:#e7e8ec;background:#f7f7f8;color:var(--ink);font-family:Figtree,system-ui,sans-serif;max-width:1180px;margin:0 auto;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 html body :is(h1,h2,h3,p,span,div,button,input,select,a,strong){font-family:Figtree,system-ui,sans-serif}
-html body header{background:#fff!important;border-bottom:1px solid var(--line);box-shadow:none;height:auto;min-height:60px;padding:calc(8px + env(safe-area-inset-top)) max(12px,calc((100% - 1180px)/2)) 8px;box-sizing:border-box;gap:10px}
-html body .logo1,html body .logo1 img{width:32px!important;height:32px!important;border:0;border-radius:9px;box-shadow:none;background:none}
-html body .logo1 img{box-shadow:0 0 0 1px var(--line)}
-html body #sellerName{font-size:16px;font-weight:600;color:var(--ink)!important;-webkit-text-fill-color:var(--ink);animation:none}
-html body .store-marquee{animation:none;transform:none}html body :is(.mq-b,.mq-dot){display:none}
-html body .search-input-box{background:#f4f4f6!important;border:1px solid var(--line);border-radius:10px;box-shadow:none}
-html body .search-input-box:focus-within{border-color:var(--o)}
 html body .tab-bar{background:#fff!important;border-bottom:1px solid var(--line);box-shadow:none}
 html body .tab-bar .tab{font-size:13.5px;font-weight:500;padding:11px 0;color:#5d6475}
 html body .tab-bar .tab.active{color:var(--od);font-weight:600}
 html body .tab-bar .underline{width:33.333%;height:2px;background:var(--o);transition:transform .3s}
-html body #adSlider{margin:12px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 html body #giveaway{background:#fff!important;border:1px solid #ffc9a3!important}
 html body #giveaway h2{font-size:17px;font-weight:600}
 html body :is(.section-title,.flash-text,.rv-title-text){font-size:15px;font-weight:600}
@@ -37,7 +29,28 @@ html body .item-card:hover{border-color:var(--o)!important;transform:translateY(
 html body .item-card h3{font-size:12.5px;font-weight:500;line-height:1.35;color:var(--ink)}
 html body .item-card .new-price :is(strong,.rs){font-size:14px;font-weight:600;color:var(--od)}
 html body .old-price-inline{font-size:11.5px}
-html body .bar{background:#fff!important;border-top:1px solid var(--line);box-shadow:none;max-width:1180px;left:0;right:0;margin:auto}
 html body .bar a span{font-size:11px;font-weight:500}
 html body :focus-visible{outline:2px solid var(--o);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* orange theme */
+html body{overflow-x:hidden;background:#fff7f1}
+html body header{background:#ff6b00!important;height:64px;padding:0 max(12px,calc((100% - 1180px)/2));box-sizing:border-box;box-shadow:none!important;border:0}
+html body header::before,html body header::after{display:none}
+html body .header-left{gap:8px;flex:0 0 auto}
+html body .logo1{width:40px!important;height:40px!important;border-radius:10px;background:none;box-shadow:none;border:0}
+html body .logo1 img{width:40px!important;height:40px!important;border-radius:10px}
+html body header h1#sellerName{width:auto;max-width:96px;overflow:hidden;font-size:16px;font-weight:600;color:#fff!important;-webkit-text-fill-color:#fff;-webkit-mask-image:none;mask-image:none;animation:none}
+html body .store-marquee{animation:none;transform:none}html body :is(.mq-b,.mq-dot){display:none}
+html body .search-wrap{flex:1 1 0;min-width:0;max-width:420px;margin-left:10px}
+html body .search-input-box{background:#fff!important;border:0;border-radius:10px;box-shadow:none;box-sizing:border-box;min-width:0}
+html body input#searchInput{min-width:0;width:100%}
+html body .tab-bar{background:#fff!important}
+html body .tab-bar .tab.active{color:#e35f00}
+html body .tab-bar .underline{background:#ff6b00}
+html body #adSlider{margin:12px 0;border:0}
+html body #giveaway a{background:#ff6b00!important;font-weight:600!important;font-size:14px}
+html body .filters .chips button.on{background:#ff6b00;border-color:#ff6b00}
+html body nav.bar{background:#fff!important;border:1px solid #ffd9bd;box-shadow:0 8px 24px -12px #ff6b0066}
+html body nav.bar{background:#ff6b00!important;border:0;padding:7px 6px}
+html body nav.bar :is(a,span){color:#fff!important}
+html body .search-input-box :is(.search-placeholder-anim,.search-icon,input){color:#5d6475!important;-webkit-text-fill-color:#5d6475}

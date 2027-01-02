@@ -2,7 +2,7 @@
    - HTML/JS/CSS: pehle network (hamesha fresh code), offline ho to cache
    - Images: cache-first
    - Cross-origin (API, fonts, CDN) ko haath nahi lagata */
-const VERSION = 'dlpk-v8';
+const VERSION = 'dlpk-v9';
 const CACHE = VERSION + '-assets';
 const PRECACHE = [
   './', './offline.html', './Store.css', './theme.css', './logo-header.png', './index.js', './themeEngine.js',
