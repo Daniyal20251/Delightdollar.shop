@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="pixel.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cart Order – Delightpk</title>
@@ -45,7 +46,7 @@ body {
   position: sticky; top: 0; z-index: 100;
   box-shadow: 0 4px 20px rgba(0,0,0,0.25);
 }
-.hdr h1 { color: #fff; font-size: 20px; font-weight: 800; letter-spacing: 0.3px; }
+.hdr h1 { color: #fff; font-size: 17px; font-weight: 800; letter-spacing: 0.3px; }
 .hdr p  { color: rgba(255,255,255,0.85); font-size: 12px; margin-top: 3px; font-weight: 500; }
 
 .wrap { max-width: 500px; margin: auto; padding: 14px 12px 30px; }
@@ -84,13 +85,13 @@ body {
 .cart-item-info { flex: 1; min-width: 0; }
 .cart-item-title { font-size: 14px; font-weight: 700; line-height: 1.3; margin-bottom: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--t-text); }
 .cart-item-meta { font-size: 11.5px; color: var(--t-text-mid); margin-bottom: 2px; }
-.cart-item-price { font-size: 15px; font-weight: 800; color: var(--t-accent); margin-top: 4px; }
+.cart-item-price { font-size: 14px; font-weight: 800; color: var(--t-accent); margin-top: 4px; }
 
 /* Quantity Controls */
 .qty-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .qty-btn {
   width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid var(--t-border);
-  background: var(--t-accent-light); color: var(--t-accent); font-size: 16px; font-weight: 700;
+  background: var(--t-accent-light); color: var(--t-accent); font-size: 14px; font-weight: 700;
   cursor: pointer; display: flex; align-items: center; justify-content: center;
   transition: all 0.2s; user-select: none;
 }
@@ -110,8 +111,8 @@ body {
 
 /* Cart Empty State */
 .cart-empty { text-align: center; padding: 40px 20px; color: var(--t-text-light); }
-.cart-empty .empty-icon { font-size: 56px; margin-bottom: 12px; opacity: 0.6; }
-.cart-empty p { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+.cart-empty .empty-icon { font-size: 49px; margin-bottom: 12px; opacity: 0.6; }
+.cart-empty p { font-size: 14px; font-weight: 600; margin-bottom: 16px; }
 .shop-btn {
   display: inline-block; background: var(--primary, #2c2c2c);
   color: #fff; padding: 12px 28px; border-radius: 30px; font-size: 14px; font-weight: 700;
@@ -126,7 +127,7 @@ body {
   display: flex; justify-content: space-between; align-items: center;
 }
 .cart-summary .sum-label { font-size: 13px; color: var(--t-text-mid); font-weight: 600; }
-.cart-summary .sum-val { font-size: 18px; font-weight: 800; color: var(--t-accent); }
+.cart-summary .sum-val { font-size: 16px; font-weight: 800; color: var(--t-accent); }
 
 /* SECTIONS */
 .sec {
@@ -153,7 +154,7 @@ body {
   background: var(--t-bg); cursor: pointer; text-align: center; font-family: inherit;
   transition: all 0.25s;
 }
-.pay-type-btn .pt-icon { font-size: 28px; margin-bottom: 5px; transition: transform 0.3s; }
+.pay-type-btn .pt-icon { font-size: 24px; margin-bottom: 5px; transition: transform 0.3s; }
 .pay-type-btn .pt-lbl  { font-size: 13px; font-weight: 700; color: var(--t-text-light); }
 .pay-type-btn .pt-sub  { font-size: 11px; color: var(--t-text-light); margin-top: 3px; }
 .pay-type-btn:hover { border-color: var(--t-border); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.10); }
@@ -189,7 +190,7 @@ body {
   border: 1.5px solid var(--t-border);
   color: var(--t-accent);
 }
-.del-banner .del-price { font-size: 17px; font-weight: 800; margin-left: auto; }
+.del-banner .del-price { font-size: 15px; font-weight: 800; margin-left: auto; }
 
 /* PAYMENT METHOD */
 .pm-row { display: flex; gap: 10px; margin-top: 14px; }
@@ -198,7 +199,7 @@ body {
   background: var(--t-bg); cursor: pointer; text-align: center; font-family: inherit;
   transition: all 0.25s;
 }
-.pm-btn .pm-ic { font-size: 28px; margin-bottom: 4px; transition: transform 0.3s; }
+.pm-btn .pm-ic { font-size: 24px; margin-bottom: 4px; transition: transform 0.3s; }
 .pm-btn .pm-nm { font-size: 12px; font-weight: 700; color: var(--t-text-light); }
 .pm-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.10); }
 .pm-btn:hover .pm-ic { transform: scale(1.15); }
@@ -218,7 +219,7 @@ body {
 .acct-box.show { display: block; }
 .acct-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .acct-lbl { font-size: 10px; color: var(--t-text-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-.acct-num { font-size: 20px; font-weight: 800; color: var(--t-accent); letter-spacing: 0.5px; }
+.acct-num { font-size: 17px; font-weight: 800; color: var(--t-accent); letter-spacing: 0.5px; }
 .acct-name { font-size: 13px; color: var(--t-text-mid); margin-bottom: 12px; font-weight: 500; }
 .copy-btn {
   background: var(--t-accent); color: #fff; border: none; border-radius: 10px; padding: 7px 14px;
@@ -246,7 +247,7 @@ body {
   transition: all 0.3s; margin-top: 14px;
 }
 .ss-label:hover { border-color: var(--t-accent); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.10); }
-.ss-icon { font-size: 36px; margin-bottom: 8px; transition: transform 0.3s; }
+.ss-icon { font-size: 31px; margin-bottom: 8px; transition: transform 0.3s; }
 .ss-label:hover .ss-icon { transform: scale(1.1); }
 .ss-txt  { font-size: 14px; color: var(--t-text-mid); font-weight: 600; }
 .ss-sub  { font-size: 12px; color: var(--t-text-light); margin-top: 3px; }
@@ -266,7 +267,7 @@ body {
 .field input, .field textarea {
   width: 100%; padding: 12px 14px;
   border: 1.5px solid var(--t-border); border-radius: 12px;
-  font-size: 15px; font-family: inherit;
+  font-size: 14px; font-family: inherit;
   background: var(--t-bg); color: var(--t-text);
   transition: all 0.25s; outline: none;
 }
@@ -282,7 +283,7 @@ body {
 .prov-btn {
   width: 100%; padding: 12px 14px;
   border: 1.5px solid var(--t-border); border-radius: 12px;
-  font-size: 15px; background: var(--t-bg); color: var(--t-text);
+  font-size: 14px; background: var(--t-bg); color: var(--t-text);
   text-align: left; cursor: pointer;
   display: flex; justify-content: space-between; align-items: center;
   font-family: inherit; transition: all 0.25s;
@@ -319,14 +320,14 @@ body {
 }
 .order-total.show { display: flex; align-items: center; justify-content: space-between; }
 .ot-label { color: rgba(255,255,255,0.9); font-size: 13px; font-weight: 500; }
-.ot-amount { color: #fff; font-size: 15px; font-weight: 800; }
+.ot-amount { color: #fff; font-size: 14px; font-weight: 800; }
 
 /* SUBMIT */
 .submit-btn {
   width: 100%; padding: 16px;
   background: var(--primary, #2c2c2c);
   color: #fff; border: none; border-radius: 16px;
-  font-size: 17px; font-weight: 800; cursor: pointer;
+  font-size: 15px; font-weight: 800; cursor: pointer;
   box-shadow: 0 6px 24px rgba(0,0,0,0.25);
   transition: all 0.25s; letter-spacing: 0.4px; position: relative; overflow: hidden;
 }
@@ -355,7 +356,7 @@ body {
   animation: spin 0.8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-.overlay p { color: #fff; font-size: 16px; font-weight: 600; }
+.overlay p { color: #fff; font-size: 14px; font-weight: 600; }
 
 /* TOAST */
 .toast {
@@ -369,8 +370,8 @@ body {
 
 /* NO PRODUCT */
 .no-product { text-align: center; padding: 60px 20px; color: var(--t-text-light); }
-.no-product .ni { font-size: 56px; margin-bottom: 14px; }
-.no-product p { font-size: 16px; font-weight: 600; }
+.no-product .ni { font-size: 49px; margin-bottom: 14px; }
+.no-product p { font-size: 14px; font-weight: 600; }
 
 @media (max-width: 400px) {
   .wrap { padding: 10px 8px 30px; }
@@ -399,6 +400,7 @@ body {
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#e9ebee">
   <link rel="stylesheet" href="responsive.css">
+<style>@supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}</style>
 </head>
 <body data-page="order">
 

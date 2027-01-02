@@ -2,7 +2,7 @@
    - HTML/JS/CSS: pehle network (hamesha fresh code), offline ho to cache
    - Images: cache-first
    - Cross-origin (API, fonts, CDN) ko haath nahi lagata */
-const VERSION = 'dlpk-v4';
+const VERSION = 'dlpk-v5';
 const CACHE = VERSION + '-assets';
 const PRECACHE = [
   './', './offline.html', './Store.css', './index.js', './themeEngine.js',
@@ -51,4 +51,13 @@ self.addEventListener('fetch', (event) => {
       caches.match(req).then((hit) => hit || (req.mode === 'navigate' ? caches.match('./offline.html') : Response.error()))
     )
   );
+});
+
+self.addEventListener('push', (e) => {
+  const d = e.data ? e.data.json() : {};
+  e.waitUntil(self.registration.showNotification(d.title || 'Delightpk', { body: d.body || '', icon: './icon-192.png', tag: d.tag, renotify: !!d.tag, data: { url: d.url || '/' } }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(self.clients.openWindow(e.notification.data.url));
 });

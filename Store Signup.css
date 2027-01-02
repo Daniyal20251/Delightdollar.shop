@@ -202,7 +202,7 @@ body{
     .store-info h4 {
       color: #ef6c00;
       margin: 10px 0 0 0;
-      font-size: 22px;
+      font-size: 19px;
     }
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 0 10px rgba(239, 108, 0, 0.3); }
@@ -292,7 +292,7 @@ body{
 .toast-success { background: linear-gradient(135deg, #2e7d32, #43a047); }
 .toast-info    { background: linear-gradient(135deg, #1565c0, #1e88e5); }
 
-.toast-icon { font-size: 16px; flex-shrink: 0; }
+.toast-icon { font-size: 14px; flex-shrink: 0; }
 .toast-msg  { line-height: 1.4; }
 /* ═══════════════════════════════════════
    SUBMIT BUTTON (same design, button tag)
@@ -375,5 +375,5 @@ body{
 .toast-error   { background: linear-gradient(135deg, #e53935, #ef5350); }
 .toast-success { background: linear-gradient(135deg, #2e7d32, #43a047); }
 .toast-info    { background: linear-gradient(135deg, #1565c0, #1e88e5); }
-.toast-icon { font-size: 16px; flex-shrink: 0; }
+.toast-icon { font-size: 14px; flex-shrink: 0; }
 .toast-msg  { line-height: 1.4; }

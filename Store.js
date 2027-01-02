@@ -831,6 +831,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (swiperInstance) { try { swiperInstance.destroy(true,true); } catch(e){} }
     swiperInstance = new Swiper(".mySwiper", {
       slidesPerView: "auto",
+      autoHeight: true,
       spaceBetween: 10,
       slidesOffsetBefore: 12,
       slidesOffsetAfter: 12,
@@ -839,6 +840,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       autoplay: adsArr.length > 1 ? { delay: 3500, disableOnInteraction: false } : false,
       pagination: { el: ".swiper-pagination", clickable: true }
     });
+    swiperWrapper.querySelectorAll("img").forEach(im => im.addEventListener("load", () => swiperInstance.updateAutoHeight()));
   }
 
   async function loadSliderWithCache() {

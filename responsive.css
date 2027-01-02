@@ -44,7 +44,7 @@ button, a, input, select, textarea { touch-action: manipulation; }
   body[data-page="home"] header,
   body[data-page="results"] header { padding: 0 24px; }
   body[data-page="home"] header h1 {
-    width: auto; max-width: 320px; overflow: visible; font-size: 20px;
+    width: auto; max-width: 320px; overflow: visible; font-size: 17px;
     -webkit-mask-image: none; mask-image: none;
   }
   body[data-page="home"] .store-marquee { animation: none; }

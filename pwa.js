@@ -87,7 +87,7 @@
       '#dlpkInstallCard .ci-btn{border:0;border-radius:999px;padding:10px 18px;font:800 12px Nunito,system-ui,sans-serif;cursor:pointer;' +
       'background:var(--primary-dark,#2b2d33);color:#fff;letter-spacing:.2px;min-height:40px}' +
       '#dlpkInstallCard .ci-btn:active{transform:scale(.96)}' +
-      '#dlpkInstallCard .ci-close{border:0;background:transparent;color:var(--text-light,#999);font-size:24px;line-height:1;' +
+      '#dlpkInstallCard .ci-close{border:0;background:transparent;color:var(--text-light,#999);font-size:21px;line-height:1;' +
       'width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%}' +
       '#dlpkInstallCard .ci-close:hover{background:rgba(127,127,127,.15)}' +
       '@media (min-width:900px){#dlpkInstallCard{left:auto;right:24px;bottom:24px;margin:0;width:380px}}' +

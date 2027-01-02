@@ -76,7 +76,28 @@ const DelightTheme = (() => {
     return `${r}, ${g}, ${b}`;
   }
 
-  function injectCSS(t) {
+
+  // ── CONTRAST FIX: har theme mein text saaf parha jaye (WCAG 4.5:1) ──
+  function lum(h) { h = h.slice(1); if (h.length === 3) h = h.replace(/./g, "$&$&");
+    const c = [0, 2, 4].map(i => { const v = parseInt(h.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function ratio(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function mix(h, to, p) { h = h.slice(1); if (h.length === 3) h = h.replace(/./g, "$&$&");
+    return "#" + [0, 2, 4].map(i => Math.round(parseInt(h.substr(i, 2), 16) * (1 - p) + to * p).toString(16).padStart(2, "0")).join(""); }
+  function until(color, to, ok) { let c = color; for (let p = 0.05; !ok(c) && p <= 1; p += 0.05) c = mix(color, to, p); return c; }
+  function readable(src) {
+    const t = Object.assign({}, src), dark = lum(t.cardBg) < 0.2, to = dark ? 255 : 0;
+    const on = c => ratio(c, t.cardBg) >= 4.5 && ratio(c, t.bg) >= 4.5;
+    ["text", "textMid", "textLight", "placeholderColor"].forEach(k => { t[k] = until(t[k], to, on); });
+    if (!dark) { const w = c => ratio(c, "#ffffff") >= 4.5; t.accent = until(t.accent, 0, c => w(c) && on(c)); t.accentDark = until(t.accentDark, 0, w); }
+    else { t.accent = until(t.accent, 255, on); if (ratio(t.accent, "#ffffff") < 3) { const d = until(t.accent, 0, c => ratio(c, "#ffffff") >= 3); if (on(d)) t.accent = d; } }
+    ["headerGrad", "barGrad"].forEach(k => { t[k] = t[k].replace(/#[0-9a-f]{6}|#[0-9a-f]{3}\b/gi, c => until(c, 0, x => ratio(x, "#ffffff") >= 4.5)); });
+    if (!dark) t.barText = "#ffffff";
+    return t;
+  }
+
+  function injectCSS(theme) {
+    const t = readable(theme);
     let style = document.getElementById("__delight_theme__");
     if (!style) {
       style = document.createElement("style");

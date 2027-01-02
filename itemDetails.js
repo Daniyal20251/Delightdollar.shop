@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   if (!item) {
     document.querySelector(".item-details").innerHTML = `
       <div style="text-align:center;padding:40px 20px;">
-        <p style="font-size:18px;color:#666;margin-bottom:16px;">No item selected.</p>
+        <p style="font-size:16px;color:#666;margin-bottom:16px;">No item selected.</p>
         <a href="index.html" style="color:#2d2d2d;text-decoration:none;font-weight:600;">← Back to Home</a>
       </div>
     `;

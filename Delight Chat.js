@@ -198,7 +198,7 @@ function viewProduct() {
 async function loadMessages() {
   if (!threadId) return;
   try {
-    const res = await fetch(API_BASE + "/chat/" + threadId);
+    const res = await fetch(API_BASE + "/chat/" + threadId + "?as=buyer");
     if (!res.ok) return;
     const data = await res.json();
     if (data.success && data.messages) {
@@ -276,6 +276,7 @@ function renderMessages() {
 
     const div = document.createElement("div");
     div.className = "chat-message " + msgClass;
+    div.dataset.mid = msg._id || msg.id || "";
 
     let html = "";
 

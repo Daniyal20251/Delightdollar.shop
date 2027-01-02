@@ -58,7 +58,7 @@ header.main-header {
 
 .brand-name {
   font-family: 'Poppins', sans-serif;
-  font-size: 22px; font-weight: 800;
+  font-size: 19px; font-weight: 800;
   color: white; letter-spacing: 0.5px;
   text-shadow: 0 1px 4px rgba(0,0,0,0.2);
 }
@@ -134,7 +134,7 @@ header.main-header {
 
 .content h2 {
   font-family: 'Poppins', sans-serif;
-  font-size: 15px; font-weight: 800;
+  font-size: 14px; font-weight: 800;
   color: var(--primary);
   margin-bottom: 14px;
   padding-bottom: 8px;

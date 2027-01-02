@@ -65,7 +65,7 @@ header::after {
 
 header h1 {
   font-family: 'Poppins', sans-serif;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 800;
   color: #2b2d33;
   text-shadow: none;
@@ -199,7 +199,7 @@ header.search-active .search-wrap {
 .search-back-btn {
   display: none;
   background: none; border: none;
-  color: var(--primary); font-size: 15px;
+  color: var(--primary); font-size: 14px;
   cursor: pointer; padding: 0 2px;
   flex-shrink: 0;
   transition: transform 0.2s ease;
@@ -620,7 +620,7 @@ header.search-active .search-icon { display: none; }
 
 .section-title {
   font-family: 'Poppins', sans-serif;
-  font-size: 15px; font-weight: 800;
+  font-size: 14px; font-weight: 800;
   color: var(--text-dark);
   display: flex; align-items: center; gap: 6px;
 }
@@ -630,7 +630,7 @@ header.search-active .search-icon { display: none; }
    ============================================ */
 .flash-title {
   display: flex; align-items: center; gap: 7px;
-  font-size: 16px; font-weight: 900;
+  font-size: 14px; font-weight: 900;
 }
 
 
@@ -796,7 +796,7 @@ header.search-active .search-icon { display: none; }
 
 .flash-sale-heading {
   font-family: 'Poppins', sans-serif;
-  font-size: 15px; font-weight: 800;
+  font-size: 14px; font-weight: 800;
   color: var(--primary);
   display: flex; align-items: center; gap: 6px;
   padding: 12px 14px 8px;
@@ -952,7 +952,7 @@ header.search-active .search-icon { display: none; }
 
 /* Animated eye sticker */
 .rv-eye-icon {
-  font-size: 20px;
+  font-size: 17px;
   display: inline-block;
   animation: eyeWiggle 2.5s ease-in-out infinite;
   filter: drop-shadow(0 0 6px rgba(123,108,246,0.8));
@@ -1108,7 +1108,7 @@ header.search-active .search-icon { display: none; }
 .rv-sticker {
   position: absolute;
   pointer-events: none;
-  font-size: 16px;
+  font-size: 14px;
   opacity: 0.18;
   animation: floatSticker 4s ease-in-out infinite;
 }
@@ -1209,7 +1209,7 @@ header.search-active .search-icon { display: none; }
 
 .products-section-header .section-title {
   font-family: 'Poppins', sans-serif;
-  font-size: 16px; font-weight: 900;
+  font-size: 14px; font-weight: 900;
   display: flex; align-items: center; gap: 8px;
   position: relative;
   /* Two-tone text: dark + orange accent */
@@ -1333,13 +1333,13 @@ header.search-active .search-icon { display: none; }
 }
 
 .new-price {
-  font-size: 15px; font-weight: 900;
+  font-size: 14px; font-weight: 900;
   color: var(--primary);
   display: flex; align-items: baseline; gap: 2px;
 }
 
 .new-price .rs { font-size: 11px; font-weight: 700; }
-.new-price strong { font-size: 15px; }
+.new-price strong { font-size: 14px; }
 
 .old-price-inline {
   font-size: 11px; color: var(--text-light);
@@ -1403,7 +1403,7 @@ header.search-active .search-icon { display: none; }
 }
 
 .not-found img { width: 150px; opacity: 0.85; margin-bottom: 14px; }
-.not-found h3 { font-size: 18px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+.not-found h3 { font-size: 16px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
 .not-found p { color: var(--text-mid); font-size: 14px; }
 .not-found .try-tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .not-found .try-tag {
@@ -1600,8 +1600,14 @@ body {
    ============================================ */
 .tab-bar { position: relative; display: flex; background: var(--card-bg); border-bottom: 2px solid var(--border);
   z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
-.tab-bar .tab { flex: 1; text-align: center; font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 800;
+.tab-bar .tab { flex: 1; text-align: center; font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 800;
   padding: 12px 0; color: var(--text-light); cursor: pointer; transition: color .25s; letter-spacing: .3px; }
 .tab-bar .tab.active, .tab-bar .tab:hover { color: var(--primary); }
 .tab-bar .underline { position: absolute; bottom: -2px; left: 0; height: 3px; width: 50%; background: var(--primary);
   border-radius: 3px 3px 0 0; transition: transform .3s cubic-bezier(.4,0,.2,1); }
+
+/* Banner poora dikhta hai, crop nahi hota */
+.swiper.mySwiper{height:auto!important}
+.swiper.mySwiper .swiper-slide,.swiper.mySwiper .swiper-slide.ad-slide{width:calc(100% - 24px)!important;height:auto!important}
+.swiper.mySwiper .ad-card,.swiper.mySwiper .swiper-slide>a{display:block;height:auto!important}
+.swiper.mySwiper .swiper-slide img{width:100%!important;height:auto!important;max-height:440px;object-fit:contain!important;transform:none!important}

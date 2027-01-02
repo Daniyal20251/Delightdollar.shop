@@ -327,7 +327,7 @@ body {
   display: flex;
   align-items: baseline;
   gap: 2px;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .new-price .rs {
@@ -358,7 +358,7 @@ body {
 }
 
 #title {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text-dark);
   margin: 8px 0 40px 0;
@@ -431,7 +431,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 14px 16px;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
   background: var(--card-bg);
   color: var(--text-dark);
@@ -445,7 +445,7 @@ body {
 
 .section-header .material-icons,
 .section-header i {
-  font-size: 18px;
+  font-size: 16px;
   color: var(--text-mid);
   margin-right: 8px;
   vertical-align: middle;
@@ -514,7 +514,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: 14px;
   flex-shrink: 0;
   background: var(--card-bg);
 }
@@ -522,7 +522,7 @@ body {
 .shop-name {
   flex: 1;
   margin-left: 12px;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-dark);
 }
@@ -566,7 +566,7 @@ body {
 
 .supplier-name {
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
   color: var(--text-dark);
 }
 
@@ -591,7 +591,7 @@ body {
    SIMILAR ITEMS
    ═══════════════════════════════════════════════ */
 .similar-heading {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--text-dark);
   margin: 30px 0 0px 12px;
@@ -693,7 +693,7 @@ body {
 .back button {
   border: none;
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   padding: 12px 0;
   width: 100%;
@@ -778,7 +778,7 @@ body {
   text-align: center;
   margin: 0 0 20px 0;
   color: var(--text-dark);
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .share-options {
@@ -810,7 +810,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
+  font-size: 19px;
 }
 
 .share-label {
@@ -860,7 +860,7 @@ body {
   right: 16px;
   background: none;
   border: none;
-  font-size: 28px;
+  font-size: 24px;
   cursor: pointer;
   color: var(--text-light);
   line-height: 1;
@@ -926,7 +926,7 @@ body {
   background: rgba(255, 255, 255, 0.15);
   border: none;
   color: white;
-  font-size: 24px;
+  font-size: 21px;
   width: 45px;
   height: 45px;
   border-radius: 50%;
@@ -988,7 +988,7 @@ body {
   background: rgba(255, 255, 255, 0.15);
   border: none;
   color: white;
-  font-size: 20px;
+  font-size: 17px;
   width: 45px;
   height: 45px;
   border-radius: 50%;
@@ -1154,7 +1154,7 @@ body {
 
 .rating-stars {
   color: var(--primary);
-  font-size: 15px;
+  font-size: 14px;
   letter-spacing: 1px;
 }
 
@@ -1186,7 +1186,7 @@ body {
 }
 
 .reviews-section-header h3 {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-dark);
 }
@@ -1222,7 +1222,7 @@ body {
 }
 
 .rating-big-number {
-  font-size: 44px;
+  font-size: 38px;
   font-weight: 700;
   color: var(--text-dark);
   line-height: 1;
@@ -1230,7 +1230,7 @@ body {
 
 .rating-big-stars {
   color: var(--primary);
-  font-size: 18px;
+  font-size: 16px;
   letter-spacing: 2px;
   margin: 4px 0;
 }
@@ -1297,7 +1297,7 @@ body {
   border: 1.5px solid var(--primary);
   color: var(--primary);
   border-radius: 10px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   margin-bottom: 16px;
@@ -1314,7 +1314,7 @@ body {
 }
 
 .write-review-btn-daraz span {
-  font-size: 18px;
+  font-size: 16px;
 }
 
 /* Reviews List */
@@ -1481,7 +1481,7 @@ body {
 }
 
 .review-modal-header h3 {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-dark);
 }
@@ -1489,7 +1489,7 @@ body {
 .review-modal-close {
   background: none;
   border: none;
-  font-size: 24px;
+  font-size: 21px;
   color: var(--text-light);
   cursor: pointer;
   width: 36px;
@@ -1546,7 +1546,7 @@ body {
 }
 
 .star-big {
-  font-size: 42px;
+  font-size: 37px;
   color: var(--border);
   cursor: pointer;
   transition: color 0.15s;
@@ -1578,7 +1578,7 @@ body {
   padding: 14px;
   border: 1px solid var(--border);
   border-radius: 12px;
-  font-size: 15px;
+  font-size: 14px;
   resize: vertical;
   min-height: 100px;
   font-family: inherit;
@@ -1622,7 +1622,7 @@ body {
 }
 
 .photo-upload-area span:first-child {
-  font-size: 32px;
+  font-size: 28px;
 }
 
 .review-photo-preview {
@@ -1670,7 +1670,7 @@ body {
   color: white;
   border: none;
   border-radius: 12px;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
@@ -1738,7 +1738,7 @@ body {
 .all-reviews-back {
   background: none;
   border: none;
-  font-size: 22px;
+  font-size: 19px;
   color: var(--text-dark);
   cursor: pointer;
   width: 40px;
@@ -1749,7 +1749,7 @@ body {
 }
 
 .all-reviews-header h3 {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
   flex: 1;
   color: var(--text-dark);
