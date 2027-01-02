@@ -736,12 +736,33 @@ const DelightTheme = (() => {
         --accent-orange-light: ${t.accentLight};
         --accent-orange-dark: ${t.accentDark};
       }
+
+      /* premium layer */
+      .card:has(.card-img-wrap) { border-radius: 18px !important; overflow: hidden; border: 1px solid ${t.border} !important;
+        box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 10px 24px -14px ${t.accentShadow} !important; transition: transform .25s, box-shadow .25s; }
+      .card-img-wrap img { transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+      @media (hover:hover) { .card:has(.card-img-wrap):hover { transform: translateY(-4px); box-shadow: 0 18px 34px -16px ${t.accentShadow} !important; }
+        .card:hover .card-img-wrap img { transform: scale(1.06); } }
+      .card:has(.card-img-wrap):active { transform: scale(.975); }
+      .card-title { font-weight: 600 !important; letter-spacing: -.01em; }
+      .submit-btn { background: ${t.headerGrad} !important; color: ${t.barText} !important; border-radius: 16px !important; box-shadow: 0 12px 24px -10px ${t.accentShadow} !important; }
+      .submit-btn:active { transform: scale(.98); }
+      .bar a.active img { animation: dlPop .4s ease; }
+      @keyframes dlPop { 50% { transform: translateY(-4px) scale(1.18); } }
+      ${["default", "delight"].includes(idOf(theme)) ? `
+      header, .header, .bar { background: linear-gradient(115deg,#b93808,#d9480f,#f76707,#c92a4b,#b93808) !important; background-size: 300% 100% !important; animation: dlFlow 12s ease-in-out infinite; }
+      @keyframes dlFlow { 50% { background-position: 100% 0; } }
+      .submit-btn { position: relative; overflow: hidden; }
+      .submit-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%); transform: translateX(-100%); animation: dlShine 3.5s ease-in-out infinite; pointer-events: none; }
+      @keyframes dlShine { 55%,100% { transform: translateX(100%); } }
+      ` : ""}
+      @media (prefers-reduced-motion: reduce) { header, .header, .bar, .bar a img, .submit-btn::after { animation: none !important; } }
     `;
 
     // Browser address-bar colour bhi theme ke saath
     let meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) { meta = document.createElement("meta"); meta.name = "theme-color"; document.head.appendChild(meta); }
-    meta.setAttribute("content", t.accentDark);
+    meta.setAttribute("content", lum(t.bg) < 0.2 ? t.bg : "#ffffff");
 
     // Body ko visible karo
     revealBody();

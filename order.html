@@ -4,7 +4,7 @@
 <script src="pixel.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2c2c2c">
+<meta name="theme-color" content="#ffffff">
 <title>Place Order – Delightpk</title>
 <script src="themeEngine.js"></script>
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -448,6 +448,13 @@ async function init() {
   try {
     const r = await fetch(`${BACKEND}/settings?phone=${ADMIN_PHONE}`);
     settings = await r.json();
+    const sp = orderProduct.sellerPhone;
+    if (sp && sp !== ADMIN_PHONE) {
+      const s = await (await fetch(`${BACKEND}/settings?phone=${encodeURIComponent(sp)}`)).json();
+      settings.delivery = Number(s.delivery || 0);
+      settings.advanceDelivery = Number(s.advanceDelivery || 0);
+      settings.advanceAllowed = s.advanceAllowed;
+    }
   } catch(e) {
     settings = { delivery: 0, advanceDelivery: 0, easypaisa: {}, jazzcash: {} };
   }
@@ -477,7 +484,7 @@ function render() {
 
   const hasEP = !!(settings?.easypaisa?.accountNumber);
   const hasJZ = !!(settings?.jazzcash?.accountNumber);
-  const hasAdvance = (hasEP || hasJZ) && advDel > 0;
+  const hasAdvance = (hasEP || hasJZ) && advDel > 0 && settings?.advanceAllowed !== false;
 
   wrap.innerHTML = `
 
@@ -777,6 +784,7 @@ async function handleSubmit() {
       description: orderProduct.description || "",
     },
     sellerPhone: orderProduct.sellerPhone || ADMIN_PHONE,
+    productId: orderProduct.productId,
   };
 
   const overlay    = document.getElementById("overlay");
