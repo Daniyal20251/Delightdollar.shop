@@ -6,7 +6,7 @@ const VERSION = 'dlpk-v6';
 const CACHE = VERSION + '-assets';
 const PRECACHE = [
   './', './offline.html', './Store.css', './index.js', './themeEngine.js',
-  './pwa.js', './responsive.css', './Delightpk.png', './icon-192.png', './icon-512.png'
+  './pwa.js', './responsive.css', '/logo.png', './icon-192.png', './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {

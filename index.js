@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const STORE_CONFIG = {
     phone: null,                      // marketplace: sab sellers ke products
     name: "Delightpk",
-    logo: "Delight icons/Delightpk.png"
+    logo: "/logo.png"
   };
 
   // ── THEME: Seller ka selected theme apply karo ──────────────────

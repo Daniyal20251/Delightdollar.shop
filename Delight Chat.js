@@ -157,7 +157,7 @@ async function loadSellerInfo(phone) {
       }
     }
   } catch (e) { console.warn("Seller fetch failed", e); }
-  currentSeller = { name: "Seller", phone: phone, logo: "Delight icons/Delightpk.png" };
+  currentSeller = { name: "Seller", phone: phone, logo: "/logo.png" };
   updateSellerHeader();
 }
 
@@ -165,7 +165,7 @@ function updateSellerHeader() {
   const nameEl = document.getElementById("chatSellerName");
   const logoEl = document.getElementById("chatSellerLogo");
   if (nameEl) nameEl.textContent = currentSeller.name || "Seller";
-  if (logoEl) logoEl.src = currentSeller.logo || currentSeller.logoUrl || "Delight icons/Delightpk.png";
+  if (logoEl) logoEl.src = currentSeller.logo || currentSeller.logoUrl || "/logo.png";
 }
 
 // ─── Product Bar ───
