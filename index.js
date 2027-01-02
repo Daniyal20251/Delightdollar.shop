@@ -24,6 +24,48 @@ document.addEventListener("DOMContentLoaded", async () => {
   let allProducts   = [];
   let swiperInstance = null;
 
+  // ─── Filters + Bachat Bazar ─────────────────────────────────────
+  const $ = id => document.getElementById(id);
+  const num = v => parseInt(String(v ?? "").replace(/[^\d]/g, "")) || 0;
+  const priceOf = p => num(p.price) - num(p.discount);
+  const catOf = p => String(p.category || "").trim();
+  let tab = new URLSearchParams(location.search).get("tab") === "bachat" ? "bachat" : "all";
+  let source = [], searching = false;
+
+  function applyFilters(list) {
+    const min = num($("fMin").value), max = $("fMax").value === "" ? Infinity : num($("fMax").value);
+    const cat = $("fCat").value, sale = $("fSale").checked, sort = $("fSort").value;
+    const out = list.filter(p => {
+      const v = priceOf(p);
+      return v >= min && v <= max && (tab !== "bachat" || v < 1000) &&
+        (!cat || catOf(p) === cat) && (!sale || num(p.discount) > 0);
+    });
+    if (sort === "low") out.sort((a, b) => priceOf(a) - priceOf(b));
+    if (sort === "high") out.sort((a, b) => priceOf(b) - priceOf(a));
+    if (sort === "off") out.sort((a, b) => num(b.discount) / (num(b.price) || 1) - num(a.discount) / (num(a.price) || 1));
+    return out;
+  }
+  const isFiltered = () => tab === "bachat" || !!($("fMin").value || $("fMax").value || $("fCat").value || $("fSort").value || $("fSale").checked);
+  const refresh = () => renderItems(source, searching);
+  function markTab() {
+    const tabs = [...document.querySelectorAll(".tab")];
+    tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === tab));
+    document.querySelector(".underline").style.transform = `translateX(${tab === "bachat" ? 100 : 0}%)`;
+  }
+  function markChip() {
+    const r = `${$("fMin").value || 0}-${$("fMax").value}`;
+    document.querySelectorAll("#priceChips button").forEach(b => b.classList.toggle("on", b.dataset.r === r));
+  }
+  window.showTab = name => { tab = name; markTab(); history.replaceState(null, "", name === "bachat" ? "?tab=bachat" : location.pathname); refresh(); };
+  $("priceChips").addEventListener("click", e => {
+    if (!e.target.dataset.r) return;
+    const [a, b] = e.target.dataset.r.split("-");
+    $("fMin").value = a === "0" ? "" : a; $("fMax").value = b; markChip(); refresh();
+  });
+  ["fMin", "fMax", "fCat", "fSort", "fSale"].forEach(id => $(id).addEventListener("input", () => { markChip(); refresh(); }));
+  $("fReset").addEventListener("click", () => { ["fMin", "fMax", "fCat", "fSort"].forEach(id => $(id).value = ""); $("fSale").checked = false; markChip(); refresh(); });
+  markTab();
+
   // ─── Config ────────────────────────────────────────────────────
   const API_BASE = "https://delight-lilac.vercel.app";
 
@@ -401,10 +443,18 @@ document.addEventListener("DOMContentLoaded", async () => {
   // ─── RENDER ITEMS ──────────────────────────────────────────────
   // Layout: First 6 cards → Recently Viewed → Rest of products
   function renderItems(itemsToRender, hideExtras = false) {
+    source = itemsToRender; searching = hideExtras;
+    if ($("fCat").options.length < 2)
+      [...new Set(allProducts.map(catOf).filter(Boolean))].sort().forEach(c => $("fCat").add(new Option(c, c)));
+    itemsToRender = applyFilters(source);
+    const filtered = isFiltered();
+    document.body.classList.toggle("filtering", filtered || searching);
+    $("listTitle").textContent = tab === "bachat" ? "Bachat Bazar: under Rs. 1,000" : searching ? "Search results" : "All products";
+    $("listCount").textContent = `${itemsToRender.length} items`;
     if (adSlider) adSlider.style.display = hideExtras ? "none" : "block";
     if (adsSkeleton) adsSkeleton.style.display = "none";
     if (flashSaleBox) flashSaleBox.style.display = hideExtras ? "none" : (flashSaleBox.dataset.hasItems === "1" ? "block" : "none");
-    if (allProductsHeader) allProductsHeader.style.display = hideExtras ? "none" : "flex";
+    if (allProductsHeader) allProductsHeader.style.display = "flex";
 
     hideProductsSkeleton();
     if (container) { container.innerHTML = ""; container.style.display = "grid"; }
@@ -413,6 +463,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Hide recently viewed during search
     if (hideExtras && recentlyViewedBox) {
       recentlyViewedBox.style.display = "none";
+    }
+
+    if (!itemsToRender.length && filtered) {
+      container.innerHTML = '<div class="not-found"><h3>No products match these filters</h3><p>Try a wider price range or reset the filters.</p></div>';
+      return;
     }
 
     if (!itemsToRender.length) {

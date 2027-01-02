@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <script src="themeEngine.js"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
   <!-- ===== PRIMARY SEO ===== -->
   <title>Delightpk - Online Shopping in Pakistan | Fashion, Electronics & Home Essentials</title>
@@ -63,12 +63,12 @@
   <meta name="twitter:image:alt" content="Delightpk Online Store Pakistan">
 
   <!-- ===== PWA ===== -->
-  <meta name="theme-color" content="#ff6b00">
+  <meta name="theme-color" content="#ffffff">
   <meta name="application-name" content="Delightpk">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Delightpk">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -204,6 +204,7 @@
 
   
 <style>@supports (-webkit-touch-callout:none){input,select,textarea{font-size:16px!important}}</style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body data-page="home">
 
@@ -211,7 +212,7 @@
   <header>
     <div class="header-left">
       <div class="logo1">
-        <img id="sellerLogo" src="/logo.png" width="40" height="40" alt="Seller Logo">
+        <img id="sellerLogo" src="logo-header.png" width="36" height="36" alt="Delightpk">
       </div>
       <h1 id="sellerName"></h1>
     </div>
@@ -255,7 +256,8 @@
 
   <!-- ===== TABS: All Items | Shops ===== -->
   <div class="tab-bar">
-    <div class="tab active" onclick="setActiveTab(this, 'index.html')">All Items</div>
+    <div class="tab active" data-tab="all" onclick="showTab('all')">All</div>
+    <div class="tab" data-tab="bachat" onclick="showTab('bachat')">Bachat Bazar</div>
     <div class="tab" onclick="setActiveTab(this, 'Delightstore.html')">Shops</div>
     <div class="underline"></div>
   </div>
@@ -273,7 +275,7 @@
   </div>
 
   <!-- GIVEAWAY -->
-<section style="margin:12px;padding:16px;border:2px solid #ff6b00;border-radius:14px;background:#fff4eb;color:#241a12;text-align:center">
+<section id="giveaway" style="margin:12px;padding:16px;border:2px solid #ff6b00;border-radius:14px;background:#fff4eb;color:#241a12;text-align:center">
   <h2 style="margin:0 0 8px">Free Giveaway</h2>
   <img src="watch.jpg" alt="Stainless Steel Digital Watch" style="width:150px;max-width:100%;border-radius:10px">
   <p style="margin:8px 0;font-weight:600">Stainless Steel Digital Watch (Silver)</p>
@@ -299,11 +301,24 @@
     <div id="flashSaleContainer" class="flash-sale-grid" role="list" aria-label="Flash Sale Products"></div>
   </section>
 
+  <div class="filters">
+    <div class="chips" id="priceChips">
+      <button data-r="0-" class="on">Any price</button><button data-r="0-499">Under Rs. 500</button><button data-r="500-999">Rs. 500–999</button><button data-r="1000-2499">Rs. 1,000–2,499</button><button data-r="2500-">Rs. 2,500+</button>
+    </div>
+    <details><summary>Filter and sort</summary><div class="panel">
+      <label>Min price<input id="fMin" type="number" min="0" inputmode="numeric"></label>
+      <label>Max price<input id="fMax" type="number" min="0" inputmode="numeric"></label>
+      <label>Category<select id="fCat"><option value="">All categories</option></select></label>
+      <label>Sort<select id="fSort"><option value="">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="off">Biggest discount</option></select></label>
+      <label class="check"><input id="fSale" type="checkbox">On sale only</label>
+      <button id="fReset">Reset filters</button>
+    </div></details>
+  </div>
   <!-- ===== ALL PRODUCTS HEADER ===== -->
   <div class="products-section-header" id="allProductsHeader" style="display:none;">
     <div class="section-title">
       <span class="bag-anim">🛍️</span>
-      <span><span class="all-word">All</span> Products</span>
+      <span id="listTitle">All products</span> <small id="listCount"></small>
     </div>
   </div>
 
